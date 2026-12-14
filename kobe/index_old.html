@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>🍀阿桑團海外首發日本行</title>
+  <style>
+    :root {
+      --ink: #18232b;
+      --muted: #657280;
+      --line: #e2e5df;
+      --paper: #fbfaf6;
+      --surface: #ffffff;
+      --pine: #23584a;
+      --gold: #c68b2f;
+      --red: #b64b51;
+      --blue: #3a638f;
+      --plum: #6c507b;
+      --tour-color: #3b82c4;
+      --food-color: #2fa872;
+      --trans-color: #a8b0b8;
+      --hotel-color: #be5b6a;
+      color-scheme: light;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      color: var(--ink);
+      background: linear-gradient(180deg, #edf4f2 0%, var(--paper) 50%, #f4eee3 100%);
+    }
+    button { font: inherit; }
+    .app { display: grid; max-width: 470px; width: 100%; margin: 0 auto; height: 100%; }
+    .planner { min-width: 0; min-height: 0; height: 100%; display: flex; flex-direction: column; background: rgba(255,255,255,.94); border-right: 1px solid var(--line); z-index: 2; }
+
+    /* ---- 精簡版固定 header ---- */
+    .hero {
+      flex-shrink: 0;
+      padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 6px;
+      color: white;
+      background: linear-gradient(90deg, rgba(16,29,36,.94), rgba(16,29,36,.6)), linear-gradient(135deg, #23584a, #3a638f);
+    }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.02rem; line-height: 1.2; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero p { margin: 2px 0 7px; color: rgba(255,255,255,.82); line-height: 1.3; font-weight: 600; font-size: .7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 0 1px 2px; -webkit-overflow-scrolling: touch; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .day-btn { cursor: pointer; white-space: nowrap; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(255,255,255,.13); color: rgba(255,255,255,.92); padding: 5px 10px; font-size: .74rem; font-weight: 850; }
+    .day-btn.active { background: white; border-color: white; color: var(--ink); }
+
+    .content { flex: 1; overflow-y: auto; padding: 14px 14px 24px; }
+    .day-section { display: none; }
+    .day-section.active { display: block; }
+    .day-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 2px 0 12px; }
+    .day-heading h2 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+    .day-summary { margin: -2px 0 12px; color: var(--ink); font-size: .93rem; line-height: 1.5; font-weight: 760; }
+    .day-summary-place { color: var(--tour-color); }
+    .day-summary-food { color: var(--food-color); }
+    .day-summary-sep { color: var(--muted); font-weight: 700; padding: 0 3px; }
+    /* ---- 每日摘要卡（藍底白字）+ 路線按鈕 ---- */
+    .hero-card { margin: 0 0 14px; padding: 14px 14px 12px; border-radius: 18px; color: #fff; background: linear-gradient(135deg, #3b86d8 0%, #4fa8ea 60%, #7cc8f2 100%); box-shadow: 0 6px 16px rgba(59,134,216,.28); }
+    .hc-line { display: flex; gap: 8px; align-items: baseline; font-size: .95rem; font-weight: 800; line-height: 1.5; }
+    .hc-line + .hc-line { margin-top: 6px; }
+    .hc-chip { flex-shrink: 0; padding: 1px 8px; border-radius: 7px; background: #fff; color: #1f8f5f; font-size: .72rem; font-weight: 900; }
+    .hc-chip.place { color: #2a64a0; }
+    a.route-btn { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 2px 6px rgba(24,35,43,.1); }
+    a.route-btn:hover { text-decoration: none; }
+    .rb-ic { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #ffd84d; font-size: 1.15rem; }
+    .rb-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-weight: 850; font-size: .98rem; line-height: 1.3; }
+    .rb-sub { font-size: .8rem; font-weight: 800; color: #2a64a0; line-height: 1.3; }
+    .rb-arrow { flex-shrink: 0; color: #9aa7b3; font-size: 1.3rem; }
+    .pill.pill-red { color: #b8324f; background: #ffe3e8; }
+    .pill { flex-shrink: 0; padding: 7px 10px; border-radius: 999px; color: #214137; background: #e8f3ee; font-size: .78rem; font-weight: 900; }
+    .cards { display: grid; gap: 10px; }
+    .card { position: relative; overflow: hidden; border: 1px solid #f0eee9; border-radius: 8px; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.035); padding: 14px 14px 14px 18px; }
+    .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--tour-color); }
+    .cat-tour { background: #f1f7ff; border-color: #d8e8f8; }
+    .cat-food { background: #effaf4; border-color: #cdebdc; }
+    .cat-food::before { background: var(--food-color); }
+    .cat-trans::before { background: var(--trans-color); }
+    .cat-hotel::before { background: var(--hotel-color); }
+    .card-compact { padding: 10px 13px 10px 17px; }
+    .card-compact h3 { display: inline; margin: 0 0 0 8px; color: #59645f; font-size: .9rem; font-weight: 760; }
+    .card-compact .card-top { display: inline-flex; vertical-align: baseline; }
+    .kix .tag { color: var(--pine); }
+    .return .tag { color: var(--plum); }
+    .card-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .time { color: #446052; font-weight: 900; font-variant-numeric: tabular-nums; font-size: .88rem; }
+    .tag { flex-shrink: 0; border-radius: 999px; background: #eef4f1; color: #426154; padding: 5px 8px; font-size: .74rem; font-weight: 900; }
+    .card h3 { margin: 6px 0 5px; font-size: 1.03rem; line-height: 1.3; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .91rem; }
+    a { color: #23669c; font-weight: 850; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .legend { flex-shrink: 0; display: flex; gap: 8px; flex-wrap: wrap; padding: 6px 14px calc(env(safe-area-inset-bottom, 0px) + 8px); color: var(--muted); font-size: .75rem; border-top: 1px solid var(--line); background: rgba(255,255,255,.96); }
+    .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
+
+    .jp { display: block; margin-top: 2px; font-size: .76rem; font-weight: 600; color: var(--muted); line-height: 1.35; }
+    /* ---- 分支 tab ---- */
+    .subtabs { display: flex; gap: 6px; margin: 12px 0 10px; }
+    .subtab-btn { --c: #23915f; flex: 1; cursor: pointer; border: 1.5px solid var(--c); background: #fff; color: var(--c); border-radius: 999px; padding: 7px 8px; font-size: .8rem; font-weight: 850; }
+    .subtab-btn.active { background: var(--c); color: #fff; }
+    .subtab-btn.grp-green { --c: #23915f; }
+    .subtab-btn.grp-blue { --c: #3b82c4; }
+    .subtab-btn.grp-orange { --c: #d9731a; }
+    .subtab-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.25; border-radius: 18px; }
+    .subtab-btn .ic { font-size: 1.5rem; line-height: 1.1; }
+    .branch-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 12px 16px; margin: 2px 0 6px; border: 1.5px dashed #cfd8e3; border-radius: 12px; background: rgba(255,255,255,.6); color: var(--muted); font-size: .92rem; font-weight: 800; }
+    .branch-empty svg { width: 84px; height: 72px; }
+    .subtab-btn { padding: 9px 6px; }
+    .subtab-btn .lbl { display: flex; flex-direction: column; align-items: center; font-size: .9rem; line-height: 1.25; }
+    .subtab-btn small { font-size: 1rem; font-weight: 800; opacity: .95; margin-top: 3px; line-height: 1.25; }
+    /* 全員（紅／粉紅色系） */
+    .card.all-pink { background: #fff0f3; border-color: #f7c9d4; }
+    .card.all-pink::before { background: #e0556f; }
+    .card.all-pink .tag { color: #b8324f; background: rgba(255,255,255,.75); }
+    .after-branch { margin-top: 12px; }
+    .thumb-item { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+    .thumb-name { font-size: 1rem; font-weight: 800; color: var(--muted); line-height: 1.2; white-space: nowrap; text-align: center; }
+    .names { margin: 6px 0 6px; padding-left: 1.2em; color: var(--muted); font-size: .91rem; line-height: 1.6; }
+    .names li + li { margin-top: 2px; }
+    .names .nm { font-size: 1rem; font-weight: 800; color: var(--ink); }
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+    /* 分組卡片色系：最內層的 subpanel 優先 */
+    .subpanel.grp-green  { --g-bg: #effaf4; --g-bd: #cdebdc; --g-bar: #2fa872; --g-ink: #1f7a52; }
+    .subpanel.grp-blue   { --g-bg: #f1f7ff; --g-bd: #d8e8f8; --g-bar: #3b82c4; --g-ink: #2a64a0; }
+    .subpanel.grp-orange { --g-bg: #fff6ea; --g-bd: #f5dcb8; --g-bar: #e8892b; --g-ink: #b4600f; }
+    .subpanel .card { background: var(--g-bg); border-color: var(--g-bd); }
+    .subpanel .card::before { background: var(--g-bar); }
+    .subpanel .card .tag { color: var(--g-ink); background: rgba(255,255,255,.75); }
+    /* ---- 訂單縮圖 ---- */
+    .thumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+    .thumbs-label { font-size: .72rem; font-weight: 800; color: var(--muted); margin-right: 2px; }
+    .thumb { position: relative; width: 46px; height: 46px; padding: 0; border: 1px solid #c9d3dd; border-radius: 7px; overflow: hidden; background: #e6ecf1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .thumb img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
+    .thumb.missing img { display: none; }
+    .thumb.missing::after { content: "🖼"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.1rem; }
+
+    /* ---- Lightbox ---- */
+    .lb { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; background: rgba(10,14,18,.94); color: #fff; }
+    .lb.open { display: flex; }
+    .lb-top { display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 8px; }
+    .lb-title { flex: 1; min-width: 0; font-size: .9rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-count { font-size: .8rem; color: rgba(255,255,255,.7); font-variant-numeric: tabular-nums; }
+    .lb-close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+    .lb-stage { position: relative; flex: 1; min-height: 0; overflow: auto; display: flex; -webkit-overflow-scrolling: touch; }
+    .lb-stage img { display: block; margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; }
+    .lb.zoomed .lb-stage img { width: 100%; max-width: none; max-height: none; cursor: zoom-out; }
+    .lb-miss { margin: auto; padding: 20px; text-align: center; color: rgba(255,255,255,.75); line-height: 1.6; font-size: .9rem; word-break: break-all; }
+    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 38px; height: 54px; border: 0; background: rgba(0,0,0,.35); color: #fff; font-size: 1.8rem; cursor: pointer; border-radius: 8px; }
+    .lb-prev { left: 4px; }
+    .lb-next { right: 4px; }
+    .lb.single .lb-nav, .lb.single .lb-dots { display: none; }
+    .lb-cap { padding: 8px 14px 2px; text-align: center; font-size: .84rem; color: rgba(255,255,255,.85); line-height: 1.4; }
+    .lb-dots { display: flex; justify-content: center; gap: 7px; padding: 6px 0 calc(env(safe-area-inset-bottom, 0px) + 12px); }
+    .lb-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.35); }
+    .lb-dots i.on { background: #fff; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="planner" id="plannerView" aria-label="關西旅行行程">
+      <header class="hero">
+        <h1>🍀阿桑團海外首發日本行</h1>
+        <p>2026/12/24-12/27｜大阪、神戶、有馬溫泉</p>
+        <nav class="tabs" aria-label="日期切換">
+          <button class="day-btn active" type="button" data-day="day1">12/24 抵達</button>
+          <button class="day-btn" type="button" data-day="day2">12/25 神戶</button>
+          <button class="day-btn" type="button" data-day="day3">12/26 有馬</button>
+          <button class="day-btn" type="button" data-day="day4">12/27 回程</button>
+        </nav>
+      </header>
+
+      <div class="content" id="content">
+        <!-- ================= 12/24 ================= -->
+        <section class="day-section active" id="day1">
+          <div class="day-heading"><div><h2>12/24｜抵達 → 神戶集合</h2></div><span class="pill">分組抵達</span></div>
+          <div class="hero-card">
+            <div class="hc-line"><span class="hc-chip place">行程</span><span>神戶組：入住＋逛街 ／ 大阪組：Pikmin + Christmas Market → 神戶港夜景</span></div>
+            <div class="hc-line"><span class="hc-chip">餐飲</span><span>19:00 梅之花 元町店晚餐（全員）</span></div>
+            <a class="route-btn" data-day="day1" target="_blank" rel="noopener"><span class="rb-ic">📍</span><span class="rb-txt">當日路線 Google Map<span class="rb-sub"></span></span><span class="rb-arrow">›</span></a>
+          </div>
+
+          <div class="subtabs" data-group="g0">
+            <button type="button" class="subtab-btn grp-green" data-group="g0" data-target="p-kobe"><span class="ic">⚓</span><span class="lbl">抵達神戶組<small>Lu Pan Cheng 200</small></span></button>
+            <button type="button" class="subtab-btn grp-blue" data-group="g0" data-target="p-osaka"><span class="ic">🏯</span><span class="lbl">抵達大阪組<small>Lo Yang Ho Lin</small></span></button>
+          </div>
+
+          <div class="branch-empty" data-group="g0">
+            <svg viewBox="0 0 84 72" aria-hidden="true"><rect x="26" y="8" width="32" height="14" rx="6" fill="none" stroke="#7aa89a" stroke-width="4"/><rect x="12" y="18" width="60" height="42" rx="10" fill="#9bd3bd"/><rect x="12" y="34" width="60" height="5" fill="#7fbfa6" opacity=".6"/><circle cx="32" cy="45" r="3.2" fill="#2d4a40"/><circle cx="52" cy="45" r="3.2" fill="#2d4a40"/><path d="M36 52 Q42 58 48 52" fill="none" stroke="#2d4a40" stroke-width="2.6" stroke-linecap="round"/><circle cx="25" cy="52" r="3.5" fill="#f6b8b0" opacity=".8"/><circle cx="59" cy="52" r="3.5" fill="#f6b8b0" opacity=".8"/><circle cx="24" cy="66" r="3.5" fill="#5b6f68"/><circle cx="60" cy="66" r="3.5" fill="#5b6f68"/><path d="M72 8 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#f2c14e"/></svg>
+            <span>晚餐前行程請選組別</span>
+          </div>
+
+          <!-- 抵達神戶組 -->
+          <div class="subpanel grp-green" id="p-kobe" data-group="g0">
+            <div class="cards">
+              <article class="card card-compact cat-trans kix"><div class="card-top"><span class="time">10:30</span><span class="tag">神戶組</span></div><h3>抵達神戶機場 UKB</h3><ul class="names"><li><b class="nm">Pan・Cheng</b>：星宇 JX834 桃園 TPE 07:00 → 神戶 UKB 10:30</li><li><b class="nm">Lu、200</b>：航班資訊待補</li></ul><p>先到神戶飯店寄放行李或辦理入住。交通方式待補。<br><a class="gmap" data-q="神戶機場">Google Map（機場）</a>　<a class="gmap-dir" data-o="神戶機場" data-d="@hotel" data-mode="transit">Google Map 路線（到飯店）</a></p><div class="thumbs" data-g="arrUKB"></div></article>
+              <article class="card cat-hotel kix"><div class="card-top"><span class="time">抵達後</span><span class="tag">神戶組</span></div><h3>神戶三宮福朋喜來登 Flex 飯店<span class="jp">Four Points Flex by Sheraton Kobe Sannomiya<br>フォーポイント フレックス by シェラトン 神戸三宮</span><br>Check-in / 寄放行李</h3><p>神戶住宿 check-in 或先寄放行李（15:00 起可入住）。<br><a class="gmap" href="https://maps.app.goo.gl/199mgyox4VjGLRzR8">Google Map</a></p><div class="thumbs" data-g="hotel"></div></article>
+              <article class="card cat-tour kix"><div class="card-top"><span class="time">下午</span><span class="tag">神戶組</span></div><h3>盧執副逛街行程</h3><p>先 check-in & 下午逛街。<br><a class="gmap" data-q="神戶三宮 購物 逛街">Google Map</a></p></article>
+            </div>
+          </div>
+
+          <!-- 抵達大阪組 -->
+          <div class="subpanel grp-blue" id="p-osaka" data-group="g0">
+            <div class="cards">
+              <article class="card card-compact cat-trans kix"><div class="card-top"><span class="time">13:10 / 13:20</span><span class="tag">航班</span></div><h3>抵達關西機場 KIX</h3><ul class="names"><li><b class="nm">Lo・Yang</b>：CI 152 桃園 TPE 09:45 → 關西 KIX 13:20（第 1 航廈）</li><li><b class="nm">Ho・Lin</b>：樂桃 桃園 TPE 09:40 → 關西 KIX 13:10（第 2 航廈）</li></ul><p>入境後先處理行李，再前往大阪梅田。<br><a class="gmap" data-q="關西國際機場">Google Map</a></p><div class="thumbs" data-g="arrKIX"></div></article>
+              <article class="card card-compact cat-trans kix"><div class="card-top"><span class="time">13:20 後</span><span class="tag">行李</span></div><h3>行李寄送到神戶飯店服務</h3><p>入境後在機場辦理行李宅配，直接寄到神戶飯店（フォーポイント フレックス by シェラトン 神戸三宮），輕裝前往大阪。業者、費用、收件時間待確認。<br><a class="gmap" data-q="關西國際機場 第1航廈 行李宅配">Google Map（機場）</a>　<a class="gmap" href="https://maps.app.goo.gl/199mgyox4VjGLRzR8">Google Map（神戶飯店）</a></p></article>
+              <article class="card cat-tour kix"><div class="card-top"><span class="time">下午</span><span class="tag">大阪組</span></div><h3>皮克敏 大丸梅田13樓</h3><p>大阪組前往任天堂專賣店。<br><a class="gmap" href="https://share.google/GadVEHWQkgOoR82P5">Google Map</a></p></article>
+              <article class="card cat-tour kix"><div class="card-top"><span class="time">傍晚</span><span class="tag">大阪組</span></div><h3>Christmas Market / 梅田聖誕氣氛</h3><p>如果出關與採買都順利，可短暫感受梅田聖誕市集或燈飾，再移動到神戶集合。大阪光之饗宴（御堂筋、中之島）：梅田至難波的街道會掛滿華麗彩燈；梅田藍天大廈：擁有高達25公尺、會隨音樂變色的巨型聖誕樹，周邊還有熱鬧的市集;中之島一帶則有光之隧道與古典建築的光雕秀。天王寺公園「てんしば」聖誕市集：在充滿歐洲風情的市集裡，能品嚐傳統熱紅酒與德國香腸。<br><a class="gmap" data-q="梅田藍天大廈">Google Map</a></p></article>
+              <article class="card card-compact cat-trans kix"><div class="card-top"><span class="time">晚上前</span><span class="tag">大阪組</span></div><h3>大阪前往神戶</h3><p>交通方式待查。<br><a class="gmap-dir" data-o="大阪梅田站" data-d="神戶三宮站" data-mode="transit">Google Map 路線</a></p></article>
+            </div>
+          </div>
+
+          <div class="cards after-branch">
+            <article class="card cat-food all all-pink"><div class="card-top"><span class="time">19:00</span><span class="tag">全員集合</span></div><h3>梅之花 元町店（Umenohana Kobe-motomachi）</h3><p>所有人晚上在神戶集合吃晚餐，之後看神戶港夜景。訂位狀態待確認。<br><a class="gmap" href="https://share.google/Unz9AHN4mW5YiBbh3">Google Map（餐廳）</a>　<a class="gmap" data-q="神戶港 Kobe Harborland">Google Map（神戶港夜景）</a></p></article>
+            <article class="card cat-hotel all all-pink"><div class="card-top"><span class="time">晚上</span><span class="tag">全員住宿</span></div><h3>神戶三宮福朋喜來登 Flex 飯店<span class="jp">Four Points Flex by Sheraton Kobe Sannomiya<br>フォーポイント フレックス by シェラトン 神戸三宮</span> 住宿</h3><p>12/24 – 12/26（2 晚）｜1 間房 2 位大人｜15:00 起可入住，12/26 11:00 前退房。訂單編號 86788324，總額 JPY 42,783，信用卡擔保。大阪組抵達後入住，神戶組已先 check-in。<br><a class="gmap" href="https://maps.app.goo.gl/199mgyox4VjGLRzR8">Google Map</a></p><div class="thumbs" data-g="hotel"></div></article>
+          </div>
+        </section>
+
+        <!-- ================= 12/25 ================= -->
+        <section class="day-section" id="day2">
+          <div class="day-heading"><div><h2>12/25｜全員神戶經典一日</h2></div><span class="pill pill-red">全員同路</span></div>
+          <div class="hero-card">
+            <div class="hc-line"><span class="hc-chip place">行程</span><span>北野異人館 + 布引香草園纜車 + Harborland 夜景</span></div>
+            <div class="hc-line"><span class="hc-chip">餐飲</span><span>午餐神戶(待訂) + 19:00 Kobesteak Propeller 二號店晚餐</span></div>
+            <a class="route-btn" data-day="day2" target="_blank" rel="noopener"><span class="rb-ic">📍</span><span class="rb-txt">當日路線 Google Map<span class="rb-sub"></span></span><span class="rb-arrow">›</span></a>
+          </div>
+          <div class="cards">
+            <article class="card all-pink cat-tour all"><div class="card-top"><span class="time">上午</span><span class="tag">北野</span></div><h3>北野異人館</h3><p>散步北野坂、異人館街、風見雞之館一帶。實際參觀哪幾館之後再決定。<br><a class="gmap" data-q="北野異人館">Google Map</a></p></article>
+            <article class="card all-pink cat-food all"><div class="card-top"><span class="time">中午</span><span class="tag">午餐</span></div><h3>午餐(待訂)</h3><p>餐廳待找。<br><a class="gmap" href="https://maps.app.goo.gl/9essUhNSNzGxvKfn7">Google Map（北野周邊餐廳）</a></p></article>
+            <article class="card all-pink cat-tour all"><div class="card-top"><span class="time">下午</span><span class="tag">纜車</span></div><h3>布引香草園纜車</h3><p>神戶布引香草園每年底都會舉辦「神戶聖誕市集」，打造夢幻的古堡聖誕燈飾。園區充滿歐洲風情，還有巨大的聖誕樹。從新神戶站旁的纜車站搭車，大約10分鐘即可抵達。您可以在山上欣賞神戶夜景、享用德國香腸與熱紅酒。<br><a class="gmap" data-q="新神戶纜車站 神戶布引香草園">Google Map</a></p></article>
+            <article class="card all-pink cat-food all"><div class="card-top"><span class="time">19:00</span><span class="tag">晚餐＋夜景</span></div><h3>Kobesteak Propeller 二號店 晚餐＋Harborland 夜景</h3><p>19:00 用餐，之後回到港邊看夜景，適合拍全員合照。訂位狀態待確認。<br><a class="gmap" href="https://share.google/EJahNzeGNtDIsOoRw">Google Map（餐廳）</a>　<a class="gmap" data-q="神戶 Harborland">Google Map（夜景）</a></p></article>
+            <article class="card all-pink cat-hotel all"><div class="card-top"><span class="time">晚上</span><span class="tag">住宿</span></div><h3>神戶三宮福朋喜來登 Flex 飯店<span class="jp">Four Points Flex by Sheraton Kobe Sannomiya<br>フォーポイント フレックス by シェラトン 神戸三宮</span>（連泊）</h3><p>12/24 – 12/26 同一間，無需換房。<br><a class="gmap" href="https://maps.app.goo.gl/199mgyox4VjGLRzR8">Google Map</a></p><div class="thumbs" data-g="hotel"></div></article>
+          </div>
+        </section>
+
+        <!-- ================= 12/26 ================= -->
+        <section class="day-section" id="day3">
+          <div class="day-heading"><div><h2>12/26｜悠閒神戶、有馬溫泉</h2></div><span class="pill pill-red">全員行程</span></div>
+          <div class="hero-card">
+            <div class="hc-line"><span class="hc-chip place">行程</span><span>上午神戶 + 下午有馬溫泉 + 晚上泡湯</span></div>
+            <div class="hc-line"><span class="hc-chip">餐飲</span><span>午餐(待訂) + 晚餐(待訂)</span></div>
+            <a class="route-btn" data-day="day3" target="_blank" rel="noopener"><span class="rb-ic">📍</span><span class="rb-txt">當日路線 Google Map<span class="rb-sub"></span></span><span class="rb-arrow">›</span></a>
+          </div>
+          <div class="cards">
+            <article class="card all-pink card-compact cat-hotel all"><div class="card-top"><span class="time">11:00 前</span><span class="tag">退房</span></div><h3>神戶三宮福朋喜來登 Flex 飯店<span class="jp">Four Points Flex by Sheraton Kobe Sannomiya<br>フォーポイント フレックス by シェラトン 神戸三宮</span> 退房</h3><p>12/26 11:00 前退房。<br><a class="gmap" href="https://maps.app.goo.gl/199mgyox4VjGLRzR8">Google Map</a></p><div class="thumbs" data-g="hotel"></div></article>
+            <article class="card all-pink cat-tour all"><div class="card-top"><span class="time">上午</span><span class="tag">神戶</span></div><h3>悠閒神戶</h3><p>可以補南京町、舊居留地、三宮、咖啡或伴手禮。只選一條輕鬆路線。<br><a class="gmap" data-q="神戶 南京町">Google Map</a></p></article>
+            <article class="card all-pink cat-food all"><div class="card-top"><span class="time">中午</span><span class="tag">午餐</span></div><h3>午餐(待訂)</h3><p>建議找神戶市區或前往有馬前方便銜接的餐廳。餐廳、預約時間待補。<br><a class="gmap" data-q="神戶三宮 午餐 餐廳">Google Map（三宮周邊餐廳）</a></p></article>
+            <article class="card all-pink card-compact cat-trans all"><div class="card-top"><span class="time">中午</span><span class="tag">移動</span></div><h3>前往有馬溫泉</h3><p>從神戶前往有馬。交通方式、接駁車或包車待補。<br><a class="gmap-dir" data-o="神戶三宮站" data-d="有馬溫泉站" data-mode="transit">Google Map 路線</a></p></article>
+            <article class="card all-pink card-compact cat-hotel all"><div class="card-top"><span class="time">中午後</span><span class="tag">飯店</span></div><h3>旅湯Abrigo公寓アブリーゴ<span class="jp">Tabiyu Abrigo - Three-Bedroom Apartment</span> Check-in</h3><ul class="names"><li>公寓 100㎡｜市景｜禁菸</li><li>床型：2 張單人床 + 2 張單人床 + 1 張雙人床 + 4 張日式床墊</li><li>8 位大人</li><li>主要住客：<b class="nm">LOWei Hsuan</b></li><li>1 晚 JPY 109,402（含稅費），12/17 扣款</li><li>取消：神戶時間 12/18 23:59 前可免費取消，12/19 起不可退款</li></ul><p><a class="gmap" href="https://maps.app.goo.gl/aEaYujtFBsW5mHsAA">Google Map</a></p><div class="thumbs" data-g="arima"></div></article>
+            <article class="card all-pink cat-tour all"><div class="card-top"><span class="time">下午</span><span class="tag">有馬</span></div><h3>有馬溫泉老街</h3><p>有馬溫泉列為「日本三名泉」。它擁有超過1400年的歷史，是日本最古老溫泉鄉之一。此處以紅褐色的「金泉」與無色透明的「銀泉」聞名。🍡 必吃與必買美食炭酸煎餅：加入碳酸銀泉水烤製的傳統薄餅，口感輕脆。老店「三津森本店」十分受歡迎。若遇到老舖的「5秒生煎餅」，剛出爐時口感柔軟具有彈性，非常特別。有馬汽水 (Arima Cider)：復古瓶裝的強氣泡碳酸飲料，消暑又解渴。明石燒：口感似「小籠湯包」的當地美食，沾高湯吃風味清甜。竹中肉店：販售神戶牛可樂餅，是熱門的邊走邊吃小點心。<br><a class="gmap" data-q="有馬溫泉 老街">Google Map</a></p></article>
+            <article class="card all-pink cat-food all"><div class="card-top"><span class="time">晚上</span><span class="tag">晚餐</span></div><h3>晚餐(待訂)</h3><p>大衆酒場スタンドブリタロー 待訂<br><a class="gmap" data-q="大衆酒場スタンドブリタロー 有馬">Google Map</a></p></article>
+            <article class="card all-pink cat-tour all"><div class="card-top"><span class="time">晚上</span><span class="tag">溫泉</span></div><h3>有馬溫泉泡湯</h3><p>飯店對面是金泉營業至10點。<br><a class="gmap" data-q="有馬溫泉 金の湯">Google Map</a></p></article>
+            <article class="card all-pink cat-hotel all"><div class="card-top"><span class="time">晚上</span><span class="tag">旅館</span></div><h3>旅湯Abrigo公寓アブリーゴ<span class="jp">Tabiyu Abrigo - Three-Bedroom Apartment</span></h3><p>回旅館休息、聊天。<br><a class="gmap" href="https://maps.app.goo.gl/aEaYujtFBsW5mHsAA">Google Map</a></p><div class="thumbs" data-g="arima"></div></article>
+          </div>
+        </section>
+
+        <!-- ================= 12/27 ================= -->
+        <section class="day-section" id="day4">
+          <div class="day-heading"><div><h2>12/27｜有馬 → 分組行動 → 返台</h2></div><span class="pill">分組回程</span></div>
+          <div class="hero-card">
+            <div class="hc-line"><span class="hc-chip place">行程</span><span>有馬早餐退房 + 分組：晚上組 巴士到梅田 / 下午組 提早返台</span></div>
+            <div class="hc-line"><span class="hc-chip">餐飲</span><span>飯店早餐 + 梅田午餐(待訂)</span></div>
+            <a class="route-btn" data-day="day4" target="_blank" rel="noopener"><span class="rb-ic">📍</span><span class="rb-txt">當日路線 Google Map<span class="rb-sub"></span></span><span class="rb-arrow">›</span></a>
+          </div>
+          <div class="cards">
+            <article class="card cat-hotel all all-pink"><div class="card-top"><span class="time">早上</span><span class="tag">全員</span></div><h3>旅湯Abrigo公寓アブリーゴ 早餐 / 退房<span class="jp">Tabiyu Abrigo - Three-Bedroom Apartment</span></h3><p>早上先一起吃飯店早餐、整理行李、退房。退房後依組別分開行動。<br><a class="gmap" href="https://maps.app.goo.gl/aEaYujtFBsW5mHsAA">Google Map</a></p></article>
+          </div>
+
+          <div class="subtabs" data-group="g1">
+            <button type="button" class="subtab-btn grp-green" data-group="g1" data-target="p-eve"><span class="ic">🌙🎡</span><span class="lbl">晚上返台組+留下遊玩組<small>Yang｜Lo 200</small></span></button>
+            <button type="button" class="subtab-btn grp-orange" data-group="g1" data-target="p-aft"><span class="ic">☀️</span><span class="lbl">下午返台組<small>Lu Pan Cheng Ho Lin</small></span></button>
+          </div>
+
+          <div class="branch-empty" data-group="g1">
+            <svg viewBox="0 0 84 72" aria-hidden="true"><rect x="26" y="8" width="32" height="14" rx="6" fill="none" stroke="#7aa89a" stroke-width="4"/><rect x="12" y="18" width="60" height="42" rx="10" fill="#9bd3bd"/><rect x="12" y="34" width="60" height="5" fill="#7fbfa6" opacity=".6"/><circle cx="32" cy="45" r="3.2" fill="#2d4a40"/><circle cx="52" cy="45" r="3.2" fill="#2d4a40"/><path d="M36 52 Q42 58 48 52" fill="none" stroke="#2d4a40" stroke-width="2.6" stroke-linecap="round"/><circle cx="25" cy="52" r="3.5" fill="#f6b8b0" opacity=".8"/><circle cx="59" cy="52" r="3.5" fill="#f6b8b0" opacity=".8"/><circle cx="24" cy="66" r="3.5" fill="#5b6f68"/><circle cx="60" cy="66" r="3.5" fill="#5b6f68"/><path d="M72 8 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#f2c14e"/></svg>
+            <span>請先選組別以觀看該組行程</span>
+          </div>
+
+          <!-- 晚上返台組+留下遊玩組 -->
+          <div class="subpanel grp-green" id="p-eve" data-group="g1">
+            <div class="cards">
+              <article class="card cat-trans return"><div class="card-top"><span class="time">10:25</span><span class="tag">晚上返台</span></div><h3>有馬溫泉 → 大阪 巴士（Osaka Arima Onsen Liner）</h3><p>阪急觀光巴士｜01 號車 座位 3B / 3A｜2 人｜預約編號 11282052591。請於發車前 10 分鐘到乘車處（有馬溫泉），並備好電子票（建議另截圖或列印）。<br><a class="gmap" data-q="34.797253,135.247487">Google Map（乘車處）</a></p><div class="thumbs" data-g="bus"></div></article>
+              <article class="card card-compact cat-trans return"><div class="card-top"><span class="time">11:20</span><span class="tag">抵達</span></div><h3>抵達大阪 阪急三番街</h3><p>巴士下車處。<br><a class="gmap" data-q="34.705657,135.498387">Google Map（下車處）</a></p><div class="thumbs" data-g="bus"></div></article>
+              <article class="card cat-trans return"><div class="card-top"><span class="time">11:20 後</span><span class="tag">晚上返台</span></div><h3>阪急旅遊中心 大阪梅田 寄放行李</h3><p>寄放 12/27 10:00 – 16:30｜行李箱 × 2｜¥1,600｜名字 LO WeiHSUAN。店家營業 08:00 – 16:30，營業時間外無法存取，請務必在 16:30 前取回。當日無法更改或取消，出示預約畫面並告知是「ecbo cloak」。<br><a class="gmap" data-q="阪急旅遊中心 大阪梅田 Hankyu Tourist Center Osaka-umeda">Google Map</a></p><div class="thumbs" data-g="luggage"></div></article>
+              <article class="card cat-food return"><div class="card-top"><span class="time">中午</span><span class="tag">午餐</span></div><h3>梅田午餐(待訂)</h3><p>餐廳待找。<br><a class="gmap" data-q="大阪梅田 午餐 餐廳">Google Map（梅田周邊餐廳）</a></p></article>
+            </div>
+
+            <div class="subtabs" data-group="g2">
+              <button type="button" class="subtab-btn grp-green" data-group="g2" data-target="p-eve-go"><span class="ic">🌙</span><span class="lbl">晚上返台組<small>Yang</small></span></button>
+              <button type="button" class="subtab-btn grp-blue" data-group="g2" data-target="p-eve-stay"><span class="ic">🎡</span><span class="lbl">留下遊玩組<small>Lo 200</small></span></button>
+            </div>
+
+            <div class="branch-empty" data-group="g2">
+              <svg viewBox="0 0 84 72" aria-hidden="true"><rect x="39" y="10" width="6" height="58" rx="3" fill="#b79a78"/><path d="M12 14 h44 l8 8 -8 8 h-44 a4 4 0 0 1 -4 -4 v-8 a4 4 0 0 1 4 -4z" fill="#7fb4e0"/><path d="M72 34 h-44 l-8 8 8 8 h44 a4 4 0 0 0 4 -4 v-8 a4 4 0 0 0 -4 -4z" fill="#f2b27a"/><circle cx="24" cy="22" r="2.2" fill="#2d4a40"/><circle cx="36" cy="22" r="2.2" fill="#2d4a40"/><path d="M26 26 Q30 29.5 34 26" fill="none" stroke="#2d4a40" stroke-width="2" stroke-linecap="round"/><circle cx="52" cy="42" r="2.2" fill="#2d4a40"/><circle cx="64" cy="42" r="2.2" fill="#2d4a40"/><path d="M54 46 Q58 49.5 62 46" fill="none" stroke="#2d4a40" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>請先選組別以觀看該組行程</span>
+            </div>
+
+            <div class="subpanel grp-green" id="p-eve-go" data-group="g2">
+              <div class="cards">
+                <article class="card cat-tour return"><div class="card-top"><span class="time">下午</span><span class="tag">晚上返台</span></div><h3>梅田採買</h3><p>在梅田逛街、買伴手禮，再回阪急旅遊中心取行李。<br><a class="gmap" data-q="大阪梅田 購物">Google Map</a></p></article>
+                <article class="card card-compact cat-trans return"><div class="card-top"><span class="time">16:30 前</span><span class="tag">取行李</span></div><h3>回阪急旅遊中心取回行李</h3><p>16:30 店家關門，務必提前取回。<br><a class="gmap" data-q="阪急旅遊中心 大阪梅田 Hankyu Tourist Center Osaka-umeda">Google Map</a></p><div class="thumbs" data-g="luggage"></div></article>
+                <article class="card card-compact cat-trans return"><div class="card-top"><span class="time">下午</span><span class="tag">移動</span></div><h3>大阪梅田 → 關西機場</h3><p>交通方式與出發時間待查，預留報到與免稅採買時間。<br><a class="gmap-dir" data-o="大阪梅田站" data-d="關西國際機場" data-mode="transit">Google Map 路線</a></p></article>
+                <article class="card card-compact cat-trans return"><div class="card-top"><span class="time">19:00</span><span class="tag">晚上返台</span></div><h3>CI 173 返台</h3><p>關西 KIX 19:00（第 1 航廈）→ 桃園 TPE 21:15（第 2 航廈）。<br><a class="gmap" data-q="關西國際機場 第1航廈">Google Map</a></p><div class="thumbs" data-g="retYang"></div></article>
+              </div>
+            </div>
+
+            <div class="subpanel grp-blue" id="p-eve-stay" data-group="g2">
+              <div class="cards">
+                <article class="card cat-tour return"><div class="card-top"><span class="time">下午</span><span class="tag">留下組</span></div><h3>繼續遊玩（待補）</h3><p>午餐後繼續在大阪遊玩。景點、集合時間與返台班機待補。<br><a class="gmap" data-q="大阪梅田">Google Map</a></p></article>
+                <article class="card card-compact cat-trans return"><div class="card-top"><span class="time">12/29</span><span class="tag">返台</span></div><h3>CI 173 返台（12/29）</h3><ul class="names"><li><b class="nm">Lo</b>：12/29（二）關西 KIX 19:00（第 1 航廈）→ 桃園 TPE 21:15（第 2 航廈）</li><li><b class="nm">200</b>：航班資訊待補</li></ul><p><a class="gmap" data-q="關西國際機場 第1航廈">Google Map</a></p><div class="thumbs" data-g="retLo"></div></article>
+              </div>
+            </div>
+          </div>
+
+          <!-- 下午返台組 -->
+          <div class="subpanel grp-orange" id="p-aft" data-group="g1">
+            <div class="cards">
+              <article class="card cat-trans return"><div class="card-top"><span class="time">待確認</span><span class="tag">下午返台組</span></div><h3>下午組：有馬包車至機場 / 下午班機</h3><p>其他成員可能包車從有馬前往關西機場。包車公司、時間、費用待確認。<br><a class="gmap" data-q="關西國際機場">Google Map</a></p></article>
+              <article class="card card-compact cat-trans return"><div class="card-top"><span class="time">14:00 / 14:50</span><span class="tag">下午班機</span></div><h3>下午班機返台</h3><ul class="names"><li><b class="nm">Pan・Cheng</b>：星宇 JX823 關西 KIX 14:00 → 桃園 TPE 16:15（皆第 1 航廈）</li><li><b class="nm">Ho・Lin</b>：捷星 關西 KIX 14:50 → 桃園 TPE 17:10（皆第 1 航廈）</li><li><b class="nm">Lu</b>：航班資訊待補</li></ul><p><a class="gmap" data-q="關西國際機場 第1航廈">Google Map</a></p><div class="thumbs" data-g="retAft"></div></article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="訂單截圖">
+    <div class="lb-top"><span class="lb-title" id="lbTitle"></span><span class="lb-count" id="lbCount"></span><button class="lb-close" id="lbClose" type="button" aria-label="關閉">×</button></div>
+    <div class="lb-stage" id="lbStage">
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一張">‹</button>
+      <img id="lbImg" alt="">
+      <div class="lb-miss" id="lbMiss" style="display:none"></div>
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一張">›</button>
+    </div>
+    <div class="lb-cap" id="lbCap"></div>
+    <div class="lb-dots" id="lbDots"></div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.8.0.min.js"></script>
+  <script>window.jQuery || document.write('<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"><\/script>')</script>
+  <script>
+  $(function () {
+    // ===== 設定區 =====
+    // 12/24–12/26 神戶飯店名稱（路線連結使用）
+    var HOTEL = 'フォーポイント フレックス by シェラトン 神戸三宮';
+    var Q = { '@hotel': HOTEL };
+
+    // 訂單截圖：把圖片放進 assets/booking/ 並用下列檔名即可
+    var BASE = 'assets/booking/';
+    var G = {
+      arrKIX: { title: '抵達大阪組 航班', items: [
+        { who: 'Lo', src: BASE + 'flight-lo.jpg', cap: 'Lo｜華航 CI152 12/24 TPE 09:45 → KIX 13:20（第 1 航廈）' },
+        { who: 'Yang', src: BASE + 'flight-yang.jpg', cap: 'Yang｜華航 CI152 12/24 TPE 09:45 → KIX 13:20；回程 CI173 12/27 KIX 19:00 → TPE 21:15' },
+        { who: 'Ho Lin', src: BASE + 'flight-ho-lin.jpg', cap: 'Ho・Lin｜樂桃 12/24 TPE 09:40 → KIX 13:10（第 2 航廈）；回程捷星 12/27 KIX 14:50 → TPE 17:10' } ] },
+      arrUKB: { title: '抵達神戶組 航班', items: [
+        { who: 'Pan Cheng', src: BASE + 'flight-pan-cheng.jpg', cap: 'Pan・Cheng｜星宇 JX834 12/24 TPE 07:00 → UKB 10:30；回程 JX823 12/27 KIX 14:00 → TPE 16:15' } ] },
+      retYang: { title: '晚上返台組 航班', items: [
+        { who: 'Yang', src: BASE + 'flight-yang.jpg', cap: 'Yang｜華航 CI173 12/27 KIX 19:00 → TPE 21:15' } ] },
+      retLo: { title: '留下遊玩組 航班', items: [
+        { who: 'Lo', src: BASE + 'flight-lo.jpg', cap: 'Lo｜華航 CI173 12/29 KIX 19:00 → TPE 21:15' } ] },
+      retAft: { title: '下午返台組 航班', items: [
+        { who: 'Pan Cheng', src: BASE + 'flight-pan-cheng.jpg', cap: 'Pan・Cheng｜星宇 JX823 12/27 KIX 14:00 → TPE 16:15' },
+        { who: 'Ho Lin', src: BASE + 'flight-ho-lin.jpg', cap: 'Ho・Lin｜捷星 12/27 KIX 14:50 → TPE 17:10' } ] },
+      hotel:   { title: 'Four Points Flex by Sheraton', items: [
+        { src: BASE + 'fourpoints-confirmation.jpg', cap: '訂房確認｜12/24–12/26｜訂單編號 86788324' } ] },
+      arima:   { title: 'Tabiyu Abrigo 有馬', items: [
+        { src: BASE + 'arima-guest-info.jpg', cap: '客房與住客資訊｜公寓 100㎡｜8 位大人' },
+        { src: BASE + 'arima-cancel-payment.jpg', cap: '取消政策與付款｜12/18 23:59 前可免費取消｜12/17 扣款' } ] },
+      bus:     { title: '有馬溫泉 → 大阪 巴士', items: [
+        { src: BASE + 'bus-eticket.jpg', cap: 'E-ticket｜12/27 10:25 有馬溫泉 → 11:20 阪急三番街｜3B / 3A' },
+        { src: BASE + 'bus-notice.jpg', cap: '乘車須知與預約編號 11282052591' } ] },
+      luggage: { title: '行李寄放 ecbo cloak', items: [
+        { src: BASE + 'ecbo-reservation.jpg', cap: '阪急旅遊中心 大阪梅田｜12/27 10:00–16:30｜¥1,600' },
+        { src: BASE + 'ecbo-rules.jpg', cap: '到店、遲到、變更與取消說明' } ] }
+    };
+
+    // ===== Google Map 連結 =====
+    var SEARCH = 'https://www.google.com/maps/search/?api=1&query=';
+    var DIR = 'https://www.google.com/maps/dir/?api=1';
+    function qv(s) { return Q[s] || s; }
+    function listq(s) { return $.map(String(s).split('|'), qv).join('|'); }
+    var enc = encodeURIComponent;
+
+    $('a.gmap').each(function () {
+      var $a = $(this);
+      if (!$a.attr('href')) $a.attr('href', SEARCH + enc(qv($a.attr('data-q'))));
+    });
+    $('a.gmap-dir').each(function () {
+      var $a = $(this);
+      $a.attr('href', DIR + '&origin=' + enc(qv($a.attr('data-o'))) + '&destination=' + enc(qv($a.attr('data-d'))) + '&travelmode=' + ($a.attr('data-mode') || 'transit'));
+    });
+    $('a.gmap, a.gmap-dir').attr({ target: '_blank', rel: 'noopener' });
+
+    // ===== 當日路線（依目前選的組別動態變更；未選組別 → 預設第一個 tab 的組別） =====
+    var MID = '34.797253,135.247487|34.705657,135.498387';
+    var ABR = '旅湯Abrigo公寓アブリーゴ';
+    var R = {
+      day1: {
+        'p-kobe':  { label: '抵達神戶組', who: 'Lu Pan Cheng 200', o: '神戶機場', d: '神戶港', wp: '@hotel|神戶三宮 購物|梅之花 元町店 神戶' },
+        'p-osaka': { label: '抵達大阪組', who: 'Lo Yang Ho Lin', o: '關西國際機場', d: '@hotel', wp: '大丸梅田店|梅田藍天大廈|梅之花 元町店 神戶|神戶港' }
+      },
+      day2: { label: '全員', who: '', o: '@hotel', d: '@hotel', wp: '北野異人館|新神戶纜車站 神戶布引香草園|Kobesteak Propeller 神戶|神戶 Harborland' },
+      day3: { label: '全員', who: '', o: '@hotel', d: ABR, wp: '神戶 南京町|有馬溫泉 金の湯|大衆酒場スタンドブリタロー 有馬' },
+      day4: {
+        'p-eve-go':   { label: '晚上返台組', who: 'Yang', o: ABR, d: '關西國際機場', wp: MID + '|阪急旅遊中心 大阪梅田' },
+        'p-eve-stay': { label: '留下遊玩組', who: 'Lo 200', o: ABR, d: '大阪梅田', wp: MID },
+        'p-aft':      { label: '下午返台組', who: 'Lu Pan Cheng Ho Lin', o: ABR, d: '關西國際機場', wp: '' }
+      }
+    };
+    function act(g) { return $('.subtab-btn.active[data-group="' + g + '"]').attr('data-target') || null; }
+    function currentRoute(day) {
+      var r = R[day];
+      if (r.label) return { r: r, def: false };
+      if (day === 'day1') { var t = act('g0'); return { r: r[t || 'p-kobe'], def: !t }; }
+      var t1 = act('g1');
+      if (t1 === 'p-aft') return { r: r['p-aft'], def: false };
+      var t2 = act('g2');
+      return { r: r[t2 || 'p-eve-go'], def: !t1 || !t2 };
+    }
+    function renderRoutes() {
+      $('a.route-btn').each(function () {
+        var $a = $(this), c = currentRoute($a.attr('data-day')), r = c.r;
+        $a.attr('href', DIR + '&origin=' + enc(qv(r.o)) + '&destination=' + enc(qv(r.d)) +
+          (r.wp ? '&waypoints=' + enc(listq(r.wp)) : '') + '&travelmode=driving');
+        $a.find('.rb-sub').text('路線：' + r.label + (r.who ? '（' + r.who + '）' : '') + (c.def ? '・預設，尚未選組別' : ''));
+      });
+    }
+    renderRoutes();
+
+    // ===== 日期分頁 =====
+    var $dayBtns = $('.day-btn'), $sections = $('.day-section');
+    $dayBtns.on('click', function () {
+      var $b = $(this);
+      $dayBtns.removeClass('active');
+      $sections.removeClass('active');
+      $b.addClass('active');
+      $('#' + $b.data('day')).addClass('active');
+      $('#content').scrollTop(0);
+    });
+
+    // ===== 分支 tab（12/27 組別） =====
+    $(document).on('click', '.subtab-btn', function () {
+      var $b = $(this), g = $b.attr('data-group');
+      $('.subtab-btn[data-group="' + g + '"]').removeClass('active');
+      $('.subpanel[data-group="' + g + '"]').removeClass('active');
+      $b.addClass('active');
+      $('#' + $b.attr('data-target')).addClass('active');
+      $('.branch-empty[data-group="' + g + '"]').hide();
+      renderRoutes();
+    });
+
+    // ===== 縮圖 =====
+    $('.thumbs').each(function () {
+      var $box = $(this), g = $box.attr('data-g'), grp = G[g];
+      if (!grp) return;
+      $box.append('<span class="thumbs-label">訂單截圖</span>');
+      $.each(grp.items, function (i, it) {
+        var $btn = $('<button type="button" class="thumb" aria-label="查看' + grp.title + '訂單 ' + (i + 1) + '"></button>')
+          .attr({ 'data-g': g, 'data-i': i });
+        var $img = $('<img alt="" loading="lazy">').attr('src', it.src).on('error', function () { $btn.addClass('missing'); });
+        $btn.append($img);
+        var $item = $('<span class="thumb-item"></span>').append($btn);
+        if (it.who) $item.append($('<span class="thumb-name"></span>').text(it.who));
+        $item.appendTo($box);
+      });
+    });
+    $(document).on('click', '.thumb', function () {
+      openLb($(this).attr('data-g'), parseInt($(this).attr('data-i'), 10));
+    });
+
+    // ===== Lightbox =====
+    var $lb = $('#lb'), $img = $('#lbImg'), $miss = $('#lbMiss'), $stage = $('#lbStage');
+    var cur = { g: null, i: 0 };
+
+    function render() {
+      var grp = G[cur.g], it = grp.items[cur.i], n = grp.items.length;
+      $lb.removeClass('zoomed').toggleClass('single', n < 2);
+      $stage.scrollTop(0);
+      $('#lbTitle').text(grp.title);
+      $('#lbCount').text((cur.i + 1) + ' / ' + n);
+      $('#lbCap').text(it.cap || '');
+      var dots = '';
+      for (var k = 0; k < n; k++) dots += '<i class="' + (k === cur.i ? 'on' : '') + '"></i>';
+      $('#lbDots').html(dots);
+      $miss.hide();
+      $img.show().off('error').on('error', function () {
+        $img.hide();
+        $miss.text('找不到圖片：' + it.src + '（請把截圖放到此路徑）').show();
+      }).attr('src', it.src);
+    }
+    function openLb(g, i) { cur = { g: g, i: i }; render(); $lb.addClass('open'); }
+    function closeLb() { $lb.removeClass('open zoomed'); }
+    function step(d) {
+      var n = G[cur.g].items.length;
+      cur.i = (cur.i + d + n) % n;
+      render();
+    }
+
+    $('#lbClose').on('click', closeLb);
+    $('#lbPrev').on('click', function (e) { e.stopPropagation(); step(-1); });
+    $('#lbNext').on('click', function (e) { e.stopPropagation(); step(1); });
+    $img.on('click', function () { $lb.toggleClass('zoomed'); });
+    $stage.on('click', function (e) { if (e.target === this || e.target.id === 'lbMiss') closeLb(); });
+
+    $(document).on('keydown', function (e) {
+      if (!$lb.hasClass('open')) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft' && !$lb.hasClass('single')) step(-1);
+      else if (e.key === 'ArrowRight' && !$lb.hasClass('single')) step(1);
+    });
+
+    // 手機左右滑動切換（放大狀態下不切換，方便捲動閱讀）
+    var tx = 0, ty = 0;
+    $stage.on('touchstart', function (e) {
+      var t = e.originalEvent.touches[0]; tx = t.clientX; ty = t.clientY;
+    }).on('touchend', function (e) {
+      if ($lb.hasClass('zoomed') || $lb.hasClass('single')) return;
+      var t = e.originalEvent.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    });
+  });
+  </script>
+</body>
+</html>
