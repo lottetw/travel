@@ -4,8 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>🍀阿桑團海外首發日本行</title>
-  <!-- 載入 Leaflet 地圖樣式表（用於顯示純點位地圖） -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <style>
     :root {
       --ink: #18232b;
@@ -59,14 +57,14 @@
     .day-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 2px 0 12px; }
     .day-heading h2 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
 
-    /* ---- 每日摘要卡（藍底白字，已移除路線按鈕） ---- */
+    /* ---- 每日摘要卡（藍底白字） ---- */
     .hero-card { margin: 0 0 14px; padding: 14px; border-radius: 18px; color: #fff; background: linear-gradient(135deg, #3b86d8 0%, #4fa8ea 60%, #7cc8f2 100%); box-shadow: 0 6px 16px rgba(59,134,216,.28); }
     .hc-line { display: flex; gap: 8px; align-items: baseline; font-size: .95rem; font-weight: 800; line-height: 1.5; }
     .hc-line + .hc-line { margin-top: 6px; }
     .hc-chip { flex-shrink: 0; padding: 1px 8px; border-radius: 7px; background: #fff; color: #1f8f5f; font-size: .72rem; font-weight: 900; }
     .hc-chip.place { color: #2a64a0; }
 
-    /* ---- 固定置底透明 Footer 與白底大圓角矩形按鈕 ---- */
+    /* ---- 固定置底透明 Footer 與大圓角白色按鈕 ---- */
     .floating-footer {
       position: fixed;
       left: 50%;
@@ -81,7 +79,7 @@
       display: flex;
       justify-content: center;
     }
-    .gmap-footer-btn {
+    a.gmap-footer-btn {
       pointer-events: auto;
       width: 100%;
       display: flex;
@@ -93,6 +91,7 @@
       border: 1px solid rgba(24, 35, 43, .12);
       background: #ffffff;
       color: var(--ink);
+      text-decoration: none;
       font-size: 1rem;
       font-weight: 900;
       letter-spacing: .02em;
@@ -100,112 +99,36 @@
       cursor: pointer;
       transition: transform .15s ease, box-shadow .15s ease;
     }
-    .gmap-footer-btn:active {
+    a.gmap-footer-btn:hover {
+      text-decoration: none;
+    }
+    a.gmap-footer-btn:active {
       transform: scale(.98);
       box-shadow: 0 4px 12px rgba(24, 35, 43, .15);
     }
     .gmap-footer-sub {
       font-size: .78rem;
-      font-weight: 800;
-      color: #2a64a0;
-      background: #eef5fc;
-      padding: 2px 8px;
+      font-weight: 850;
+      padding: 2px 9px;
       border-radius: 999px;
+      color: #23915f;
+      background: #e6f6ee;
     }
-
-    /* ---- Google Map 點位頁面（切換顯示，僅標記點位不串路線） ---- */
-    .map-view {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 470px;
-      z-index: 50;
-      display: none;
-      flex-direction: column;
-      background: #f5f7f9;
+    .gmap-footer-sub.grp-green {
+      color: #23915f;
+      background: #e6f6ee;
     }
-    .map-view.open { display: flex; }
-    .map-header {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
-      background: linear-gradient(90deg, rgba(16,29,36,.95), rgba(35,88,74,.92));
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    .gmap-footer-sub.grp-blue {
+      color: #3b82c4;
+      background: #e8f2fc;
     }
-    .back-btn {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 0;
-      background: #ffffff;
-      color: var(--ink);
-      font-size: .84rem;
-      font-weight: 900;
-      cursor: pointer;
+    .gmap-footer-sub.grp-orange {
+      color: #d9731a;
+      background: #fff1e0;
     }
-    .map-title-wrap { flex: 1; min-width: 0; }
-    .map-title { font-size: .95rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .map-subtitle { font-size: .74rem; color: rgba(255,255,255,.82); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #mapCanvas { flex: 1; min-height: 0; width: 100%; z-index: 1; }
-    .map-pin-list {
-      flex-shrink: 0;
-      max-height: 32%;
-      overflow-y: auto;
-      background: #fff;
-      border-top: 1px solid var(--line);
-      padding: 10px 12px calc(env(safe-area-inset-bottom, 0px) + 12px);
-    }
-    .map-pin-list-title { font-size: .76rem; font-weight: 850; color: var(--muted); margin-bottom: 6px; }
-    .pin-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pin-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid #d5e2ee;
-      background: #f4f9fe;
-      color: #1f4e78;
-      font-size: .8rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .pin-chip .pin-num {
-      display: inline-grid;
-      place-items: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #e0556f;
-      color: #fff;
-      font-size: .7rem;
-      font-weight: 900;
-    }
-    .custom-pin {
-      display: grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(-45deg);
-      background: #e0556f;
-      border: 2px solid #fff;
-      box-shadow: 0 3px 8px rgba(0,0,0,.32);
-    }
-    .custom-pin span {
-      transform: rotate(45deg);
-      color: #fff;
-      font-size: .78rem;
-      font-weight: 900;
+    .gmap-footer-sub.grp-pink {
+      color: #b8324f;
+      background: #ffe3e8;
     }
 
     .pill.pill-red { color: #b8324f; background: #ffe3e8; }
@@ -458,31 +381,15 @@
 
       <!-- 固定置底透明 Footer + 白底大圓角矩形按鈕 -->
       <footer class="floating-footer">
-        <button type="button" class="gmap-footer-btn" id="openMapBtn">
+        <a class="gmap-footer-btn" id="openMapBtn" href="#" target="_blank" rel="noopener">
           <span>📍 當日googlemap</span>
-          <span class="gmap-footer-sub" id="footerBtnSub">12/24 神戶組</span>
-        </button>
+          <span class="gmap-footer-sub grp-green" id="footerBtnSub">12/24 抵達神戶組</span>
+        </a>
       </footer>
-    </section>
-
-    <!-- Google Map 點位頁面（切換顯示，僅標記點位不串路線） -->
-    <section class="map-view" id="mapView" aria-label="當日景點地圖">
-      <header class="map-header">
-        <button type="button" class="back-btn" id="backToPlanBtn">← 返回行程</button>
-        <div class="map-title-wrap">
-          <div class="map-title" id="mapViewTitle">12/24 當日點位地圖</div>
-          <div class="map-subtitle" id="mapViewSub">僅標記當日景點點位（無路線）</div>
-        </div>
-      </header>
-      <div id="mapCanvas"></div>
-      <div class="map-pin-list">
-        <div class="map-pin-list-title" id="pinListTitle">當日已標記點位（點擊聚焦）</div>
-        <div class="pin-chips" id="pinChips"></div>
-      </div>
     </section>
   </main>
 
-  <!-- Lightbox 訂單截圖檢視器 -->
+  <!-- Lightbox -->
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="訂單截圖">
     <div class="lb-top"><span class="lb-title" id="lbTitle"></span><span class="lb-count" id="lbCount"></span><button class="lb-close" id="lbClose" type="button" aria-label="關閉">×</button></div>
     <div class="lb-stage" id="lbStage">
@@ -497,7 +404,6 @@
 
   <script src="https://code.jquery.com/jquery-3.8.0.min.js"></script>
   <script>window.jQuery || document.write('<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"><\/script>')</script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
   $(function () {
     // ===== 設定區 =====
@@ -548,64 +454,82 @@
     });
     $('a.gmap, a.gmap-dir').attr({ target: '_blank', rel: 'noopener' });
 
-    // ===== 每日各組點位座標庫（僅包含找得到精確位置之點位；「待訂」或未知地點不納入） =====
-    var PLACES = {
-      ukb:        { name: '神戶機場 UKB', lat: 34.6365, lng: 135.2239, q: '神戶機場', note: '10:30 抵達' },
-      kix:        { name: '關西國際機場 KIX', lat: 34.4320, lng: 135.2304, q: '關西國際機場', note: '出入境機場' },
-      hotel:      { name: '神戶三宮福朋喜來登 Flex 飯店', lat: 34.6967, lng: 135.1972, q: HOTEL, note: '12/24–12/26 住宿' },
-      sannomiya:  { name: '神戶三宮商圈', lat: 34.6937, lng: 135.1955, q: '神戶三宮', note: '逛街購物' },
-      daimaruUmd: { name: '大丸梅田店（任天堂專賣店）', lat: 34.7018, lng: 135.4958, q: '大丸梅田店', note: '13樓皮克敏' },
-      skyBldg:    { name: '梅田藍天大廈', lat: 34.7053, lng: 135.4897, q: '梅田藍天大廈', note: '聖誕市集 / 燈飾' },
-      umenohana:  { name: '梅之花 元町店', lat: 34.6896, lng: 135.1886, q: '梅之花 元町店 神戶', note: '12/24 19:00 晚餐' },
-      harborland: { name: '神戶港 Harborland', lat: 34.6797, lng: 135.1835, q: '神戶 Harborland', note: '港邊夜景' },
-      kitano:     { name: '北野異人館街', lat: 34.7011, lng: 135.1897, q: '北野異人館', note: '12/25 上午散步' },
-      nunobiki:   { name: '神戶布引香草園（新神戶纜車站）', lat: 34.7066, lng: 135.1945, q: '新神戶纜車站 神戶布引香草園', note: '12/25 下午纜車與聖誕市集' },
-      propeller:  { name: 'Kobesteak Propeller 二號店', lat: 34.6939, lng: 135.1912, q: 'Kobesteak Propeller 神戶', note: '12/25 19:00 晚餐' },
-      nankin:     { name: '神戶南京町', lat: 34.6881, lng: 135.1882, q: '神戶 南京町', note: '12/26 上午逛街' },
-      abrigo:     { name: '旅湯 Abrigo 公寓（有馬）', lat: 34.7988, lng: 135.2464, q: '旅湯Abrigo公寓アブリーゴ', note: '12/26 住宿' },
-      arimaTown:  { name: '有馬溫泉老街', lat: 34.7976, lng: 135.2478, q: '有馬溫泉 老街', note: '炭酸煎餅・竹中肉店' },
-      kinnoyu:    { name: '有馬溫泉 金之湯', lat: 34.7972, lng: 135.2474, q: '有馬溫泉 金の湯', note: '飯店對面泡湯' },
-      arimaBus:   { name: '有馬溫泉 阪急巴士乘車處', lat: 34.797253, lng: 135.247487, q: '34.797253,135.247487', note: '10:25 發車往大阪' },
-      sanbangai:  { name: '大阪 阪急三番街（下車處）', lat: 34.705657, lng: 135.498387, q: '34.705657,135.498387', note: '11:20 抵達大阪' },
-      hankyuInfo: { name: '阪急旅遊中心 大阪梅田（寄放行李）', lat: 34.7051, lng: 135.4981, q: '阪急旅遊中心 大阪梅田', note: '16:30 前取回行李' },
-      umeda:      { name: '大阪梅田商圈', lat: 34.7025, lng: 135.4960, q: '大阪梅田', note: '下午採買 / 遊玩' }
-    };
+    // ===== 當日 Google Map 路線（找不到或待訂點位自動略過不列入） =====
+    var MID = ['34.797253,135.247487', '34.705657,135.498387'];
+    var ABR = '旅湯Abrigo公寓アブリーゴ';
 
-    var DAY_PINS = {
+    function validPoints(list) {
+      return $.grep(list || [], function (pt) {
+        var resolved = qv(pt);
+        if (!resolved || !String(resolved).trim()) return false;
+        if (/待訂|待找|待確認|待補|待查|未知/.test(resolved)) return false;
+        return true;
+      }).map(qv);
+    }
+
+    var R = {
       day1: {
-        'p-kobe':  { label: '12/24 神戶組', pins: ['ukb', 'hotel', 'sannomiya', 'umenohana', 'harborland'] },
-        'p-osaka': { label: '12/24 大阪組', pins: ['kix', 'daimaruUmd', 'skyBldg', 'umenohana', 'harborland', 'hotel'] }
+        'p-kobe':  { label: '12/24 抵達神戶組', color: 'grp-green',  points: ['神戶機場', '@hotel', '神戶三宮', '梅之花 元町店 神戶', '神戶港 Kobe Harborland'] },
+        'p-osaka': { label: '12/24 抵達大阪組', color: 'grp-blue',   points: ['關西國際機場', '大丸梅田店', '梅田藍天大廈', '梅之花 元町店 神戶', '神戶港 Kobe Harborland', '@hotel'] }
       },
-      day2: { label: '12/25 全員', pins: ['hotel', 'kitano', 'nunobiki', 'propeller', 'harborland'] },
-      day3: { label: '12/26 全員', pins: ['hotel', 'nankin', 'abrigo', 'arimaTown', 'kinnoyu'] },
+      day2: { label: '12/25 全員', color: 'grp-pink', points: ['@hotel', '北野異人館', '新神戶纜車站 神戶布引香草園', 'Kobesteak Propeller 神戶', '神戶 Harborland', '@hotel'] },
+      day3: { label: '12/26 全員', color: 'grp-pink', points: ['@hotel', '神戶 南京町', ABR, '有馬溫泉 老街', '有馬溫泉 金の湯'] },
       day4: {
-        'p-eve-go':   { label: '12/27 晚上返台組', pins: ['abrigo', 'arimaBus', 'sanbangai', 'hankyuInfo', 'umeda', 'kix'] },
-        'p-eve-stay': { label: '12/27 留下遊玩組', pins: ['abrigo', 'arimaBus', 'sanbangai', 'hankyuInfo', 'umeda'] },
-        'p-aft':      { label: '12/27 下午返台組', pins: ['abrigo', 'kix'] }
+        'p-eve-go':   { label: '12/27 晚上返台組', color: 'grp-green',  points: [ABR, MID[0], MID[1], '阪急旅遊中心 大阪梅田', '關西國際機場'] },
+        'p-eve-stay': { label: '12/27 留下遊玩組', color: 'grp-blue',   points: [ABR, MID[0], MID[1], '阪急旅遊中心 大阪梅田', '大阪梅田'] },
+        'p-aft':      { label: '12/27 下午返台組', color: 'grp-orange', points: [ABR, '關西國際機場'] }
       }
     };
 
     var activeDay = 'day1';
     function act(g) { return $('.subtab-btn.active[data-group="' + g + '"]').attr('data-target') || null; }
 
-    function getCurrentPinConfig() {
-      var d = DAY_PINS[activeDay];
-      if (d.pins) return d;
-      if (activeDay === 'day1') {
+    function currentRoute(day) {
+      var r = R[day];
+      if (r.points) return r;
+      if (day === 'day1') {
         var t = act('g0');
-        return d[t || 'p-kobe'];
+        return r[t || 'p-kobe'];
       }
       var t1 = act('g1');
-      if (t1 === 'p-aft') return d['p-aft'];
+      if (t1 === 'p-aft') return r['p-aft'];
       var t2 = act('g2');
-      return d[t2 || 'p-eve-go'];
+      return r[t2 || 'p-eve-go'];
     }
 
-    function updateFooterLabel() {
-      var cfg = getCurrentPinConfig();
-      $('#footerBtnSub').text(cfg.label);
+    function updateFooterRoute() {
+      var cfg = currentRoute(activeDay);
+      var pts = validPoints(cfg.points);
+      var $btn = $('#openMapBtn');
+      var $sub = $('#footerBtnSub');
+
+      $sub.text(cfg.label)
+          .removeClass('grp-green grp-blue grp-orange grp-pink')
+          .addClass(cfg.color || 'grp-green');
+
+      if (pts.length === 0) {
+        $btn.hide();
+        return;
+      }
+      $btn.show();
+
+      if (pts.length === 1) {
+        $btn.attr('href', SEARCH + enc(pts[0]));
+        return;
+      }
+
+      var origin = pts[0];
+      var destination = pts[pts.length - 1];
+      var waypoints = pts.slice(1, -1);
+      var url = DIR +
+        '&origin=' + enc(origin) +
+        '&destination=' + enc(destination) +
+        (waypoints.length ? '&waypoints=' + enc(waypoints.join('|')) : '') +
+        '&travelmode=driving';
+
+      $btn.attr('href', url);
     }
-    updateFooterLabel();
+    updateFooterRoute();
 
     // ===== 日期分頁 =====
     var $dayBtns = $('.day-btn'), $sections = $('.day-section');
@@ -617,7 +541,7 @@
       $b.addClass('active');
       $('#' + activeDay).addClass('active');
       $('#content').scrollTop(0);
-      updateFooterLabel();
+      updateFooterRoute();
     });
 
     // ===== 分支 tab =====
@@ -628,80 +552,7 @@
       $b.addClass('active');
       $('#' + $b.attr('data-target')).addClass('active');
       $('.branch-empty[data-group="' + g + '"]').hide();
-      updateFooterLabel();
-    });
-
-    // ===== Google Map 點位頁面控制（僅標記點位，不串接路線） =====
-    var leafletMap = null;
-    var markerLayer = null;
-
-    function openMapView() {
-      var cfg = getCurrentPinConfig();
-      $('#mapViewTitle').text(cfg.label + '・點位地圖');
-      $('#mapViewSub').text('共 ' + cfg.pins.length + ' 個已定位點位（僅顯示點位，無路線）');
-      $('#mapView').addClass('open');
-
-      if (!leafletMap) {
-        leafletMap = L.map('mapCanvas', { zoomControl: true });
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-          attribution: '&copy; OpenStreetMap',
-          maxZoom: 19
-        }).addTo(leafletMap);
-        markerLayer = L.layerGroup().addTo(leafletMap);
-      }
-
-      setTimeout(function () {
-        leafletMap.invalidateSize();
-        markerLayer.clearLayers();
-        var $chips = $('#pinChips').empty();
-        var bounds = [];
-        var markers = [];
-
-        $.each(cfg.pins, function (idx, key) {
-          var p = PLACES[key];
-          if (!p || typeof p.lat !== 'number' || typeof p.lng !== 'number') return; // 找不到座標就不標
-
-          var num = idx + 1;
-          var icon = L.divIcon({
-            className: '',
-            html: '<div class="custom-pin"><span>' + num + '</span></div>',
-            iconSize: [28, 28],
-            iconAnchor: [14, 28],
-            popupAnchor: [0, -28]
-          });
-
-          var gmapUrl = SEARCH + enc(p.q);
-          var popupHtml =
-            '<div style="min-width:160px;line-height:1.45;">' +
-              '<strong style="font-size:.92rem;color:#18232b;">' + num + '. ' + p.name + '</strong><br>' +
-              '<span style="font-size:.78rem;color:#657280;">' + p.note + '</span><br>' +
-              '<a href="' + gmapUrl + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:5px;font-size:.8rem;color:#23669c;font-weight:800;">在 Google Map 開啟 ↗</a>' +
-            '</div>';
-
-          var m = L.marker([p.lat, p.lng], { icon: icon }).bindPopup(popupHtml).addTo(markerLayer);
-          markers.push(m);
-          bounds.push([p.lat, p.lng]);
-
-          var $chip = $('<button type="button" class="pin-chip"><span class="pin-num">' + num + '</span><span>' + p.name + '</span></button>');
-          $chip.on('click', function () {
-            leafletMap.setView([p.lat, p.lng], 15, { animate: true });
-            m.openPopup();
-          });
-          $chips.append($chip);
-        });
-
-        if (bounds.length === 1) {
-          leafletMap.setView(bounds[0], 15);
-          markers[0].openPopup();
-        } else if (bounds.length > 1) {
-          leafletMap.fitBounds(bounds, { padding: [38, 38] });
-        }
-      }, 60);
-    }
-
-    $('#openMapBtn').on('click', openMapView);
-    $('#backToPlanBtn').on('click', function () {
-      $('#mapView').removeClass('open');
+      updateFooterRoute();
     });
 
     // ===== 縮圖 =====
@@ -758,10 +609,6 @@
     $stage.on('click', function (e) { if (e.target === this || e.target.id === 'lbMiss') closeLb(); });
 
     $(document).on('keydown', function (e) {
-      if ($('#mapView').hasClass('open') && e.key === 'Escape') {
-        $('#mapView').removeClass('open');
-        return;
-      }
       if (!$lb.hasClass('open')) return;
       if (e.key === 'Escape') closeLb();
       else if (e.key === 'ArrowLeft' && !$lb.hasClass('single')) step(-1);
