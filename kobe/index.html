@@ -137,17 +137,18 @@
     .itinerary-details { position: relative; overflow: hidden; border: 1px solid #d8e8f8; border-radius: 8px; background: #f1f7ff; box-shadow: 0 1px 3px rgba(0,0,0,.035); }
     .itinerary-details::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--tour-color); }
     .itinerary-details + .itinerary-details { margin-top: 0; }
-    .itinerary-details summary { cursor: pointer; list-style: none; padding: 14px 14px 14px 18px; color: var(--ink); font-size: 1.03rem; font-weight: 800; line-height: 1.3; }
+    .itinerary-details summary { cursor: pointer; list-style: none; padding: 14px 14px 12px 18px; color: var(--ink); font-size: 1.03rem; font-weight: 800; line-height: 1.3; }
     .itinerary-details summary::-webkit-details-marker { display: none; }
     .details-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-    .details-title { display: flex; align-items: flex-start; margin: 6px 0 0; color: var(--ink); font-size: 1.03rem; font-weight: 800; line-height: 1.35; }
-    .details-title::before { content: "▶"; display: inline-block; margin-right: 8px; margin-top: 3px; font-size: .75rem; color: #4b5563; flex-shrink: 0; transition: transform .15s ease; }
-    .itinerary-details[open] .details-title::before { transform: rotate(90deg); }
+    .details-title { display: block; margin: 6px 0 0; color: var(--ink); font-size: 1.03rem; font-weight: 800; line-height: 1.35; }
+    .details-more { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 8px; font-size: .78rem; font-weight: 800; color: #4b5563; }
+    .details-more-icon { display: inline-block; font-size: .65rem; transition: transform .15s ease; }
+    .itinerary-details[open] .details-more-icon { transform: rotate(90deg); }
     .details-body { padding: 0 14px 14px 18px; color: var(--muted); font-size: .91rem; line-height: 1.65; }
     .details-body p { margin: 0 0 6px; }
     .details-body p:last-child { margin-bottom: 0; }
     .itinerary-details.pink-details { border-color: #d5dbe0; background: #ffffff; }
-    .itinerary-details.pink-details::before { background: #4b5563; }
+    .itinerary-details.pink-details::before { background: #fff; }
     .itinerary-details.pink-details summary { color: var(--ink); }
     .itinerary-details.pink-details .tag { color: #374151; background: #eef1f4; }
 
@@ -162,8 +163,8 @@
       background: #ffffff;
       border: 1px solid #cbd2d9;
       color: #374151;
-      font-size: .92rem;
-      font-weight: 850;
+      font-size: 0.875rem;
+      font-weight: 500;
       text-decoration: none;
       box-shadow: 0 2px 6px rgba(24, 35, 43, .08);
       transition: transform .12s ease, box-shadow .12s ease;
@@ -177,8 +178,8 @@
       transform: scale(.98);
     }
     a.pdf-voucher-link svg {
-      width: 50px;
-      height: 50px;
+      width: 30px;
+      height: 30px;
       flex-shrink: 0;
     }
     .card.card-ref-pink { background: #ffffff; border-color: #d5dbe0; }
@@ -191,9 +192,6 @@
     .cat-food::before { background: var(--food-color); }
     .cat-trans::before { background: var(--trans-color); }
     .cat-hotel::before { background: var(--hotel-color); }
-    .card-compact { padding: 10px 13px 10px 17px; }
-    .card-compact h3 { display: inline; margin: 0 0 0 8px; color: #59645f; font-size: .9rem; font-weight: 760; }
-    .card-compact .card-top { display: inline-flex; vertical-align: baseline; }
     .kix .tag { color: var(--pine); }
     .return .tag { color: var(--plum); }
     .card-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
@@ -241,6 +239,17 @@
     .subpanel .card.card-ref-pink { background: #ffffff; border-color: #d5dbe0; }
     .subpanel .card.card-ref-pink::before { background: #4b5563; }
     .subpanel .card.card-ref-pink .tag { color: #374151; background: #eef1f4; }
+    .spot-photo {
+      display: none;
+      width: 50%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 8px 0;
+      border: 1px solid rgba(24, 35, 43, .12);
+      background: #e9edf0;
+    }
+
     /* ---- 訂單縮圖 ---- */
     .thumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
     .thumbs-label { font-size: .72rem; font-weight: 800; color: var(--muted); margin-right: 2px; }
@@ -316,15 +325,15 @@
           <div class="subpanel grp-blue" id="p-osaka" data-group="g0">
             <div class="cards">
               <article class="card cat-trans kix"><div class="card-top"><span class="time">13:10 / 13:20</span><span class="tag">航班</span></div><h3>抵達關西機場 KIX</h3><ul class="names"><li><b class="nm">Lo・Yang</b>：CI 152 桃園 TPE 09:45 → 關西 KIX 13:20（第 1 航廈）</li><li><b class="nm">Ho・Lin</b>：樂桃 桃園 TPE 09:40 → 關西 KIX 13:10（第 2 航廈）</li></ul><p>入境後先處理行李，再前往大阪梅田。<br><a class="gmap" data-q="關西國際機場">Google Map</a></p><div class="thumbs" data-g="arrKIX"></div></article>
-              <article class="card card-compact cat-trans kix"><div class="card-top"><span class="time">13:20 後</span><span class="tag">行李</span></div><h3>行李寄送到神戶飯店服務</h3><p>入境後在機場辦理行李宅配，直接寄到神戶飯店（フォーポイント フレックス by シェラトン 神戸三宮），輕裝前往大阪。業者、費用、收件時間待確認。<br><a class="gmap" data-q="關西國際機場 第1航廈 行李宅配">Google Map（機場）</a>　<a class="gmap" href="https://maps.app.goo.gl/199mgyox4VjGLRzR8">Google Map（神戶飯店）</a></p></article>
+              <article class="card  cat-trans kix"><div class="card-top"><span class="time">13:20 後</span><span class="tag">行李</span></div><h3>行李寄送到神戶飯店服務</h3><p>入境後在機場辦理行李宅配，直接寄到神戶飯店（フォーポイント フレックス by シェラトン 神戸三宮），輕裝前往大阪。業者、費用、收件時間待確認。<br><a class="gmap" data-q="關西國際機場 第1航廈 行李宅配">Google Map（機場）</a>　<a class="gmap" href="https://maps.app.goo.gl/199mgyox4VjGLRzR8">Google Map（神戶飯店）</a></p></article>
               <article class="card cat-tour kix"><div class="card-top"><span class="time">下午</span><span class="tag">大阪組</span></div><h3>皮克敏 大丸梅田13樓</h3><p>大阪組前往任天堂專賣店。<br><a class="gmap" href="https://share.google/GadVEHWQkgOoR82P5">Google Map</a></p></article>
-              <article class="card cat-tour kix"><div class="card-top"><span class="time">傍晚</span><span class="tag">大阪組</span></div><h3>Christmas Market / 梅田聖誕氣氛</h3><p>如果出關與採買都順利，可短暫感受梅田聖誕市集或燈飾，再移動到神戶集合。大阪光之饗宴（御堂筋、中之島）：梅田至難波的街道會掛滿華麗彩燈；梅田藍天大廈：擁有高達25公尺、會隨音樂變色的巨型聖誕樹，周邊還有熱鬧的市集;中之島一帶則有光之隧道與古典建築的光雕秀。天王寺公園「てんしば」聖誕市集：在充滿歐洲風情的市集裡，能品嚐傳統熱紅酒與德國香腸。<br><a class="gmap" data-q="梅田藍天大廈">Google Map</a></p></article>
-              <article class="card card-compact cat-trans kix"><div class="card-top"><span class="time">晚上前</span><span class="tag">大阪組</span></div><h3>大阪前往神戶</h3><p>交通方式待查。<br><a class="gmap-dir" data-o="大阪梅田站" data-d="神戶三宮站" data-mode="transit">Google Map 路線</a></p></article>
+              <article class="card cat-tour kix"><div class="card-top"><span class="time">傍晚</span><span class="tag">大阪組</span></div><h3>Christmas Market / 梅田聖誕氣氛</h3><img class="spot-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Umeda_Sky_building_01.jpg?width=600" alt="梅田藍天大廈" loading="lazy"><p>如果出關與採買都順利，可短暫感受梅田聖誕市集或燈飾，再移動到神戶集合。大阪光之饗宴（御堂筋、中之島）：梅田至難波的街道會掛滿華麗彩燈；梅田藍天大廈：擁有高達25公尺、會隨音樂變色的巨型聖誕樹，周邊還有熱鬧的市集;中之島一帶則有光之隧道與古典建築的光雕秀。<br><a class="gmap" data-q="梅田藍天大廈">Google Map</a></p></article>
+              <article class="card  cat-trans kix"><div class="card-top"><span class="time">晚上前</span><span class="tag">大阪組</span></div><h3>大阪前往神戶</h3><p>交通方式待查。<br><a class="gmap-dir" data-o="大阪梅田站" data-d="神戶三宮站" data-mode="transit">Google Map 路線</a></p></article>
             </div>
           </div>
 
           <div class="cards after-branch">
-            <article class="card cat-food all all-pink"><div class="card-top"><span class="time">19:00</span><span class="tag">全員集合</span></div><h3>梅之花 元町店（Umenohana Kobe-motomachi）</h3><p>所有人晚上在神戶集合吃晚餐，之後看神戶港夜景。訂位狀態待確認。<br><a class="gmap" href="https://share.google/Unz9AHN4mW5YiBbh3">Google Map（餐廳）</a>　<a class="gmap" data-q="神戶港 Kobe Harborland">Google Map（神戶港夜景）</a></p></article>
+            <article class="card cat-food all all-pink"><div class="card-top"><span class="time">19:00</span><span class="tag">全員集合</span></div><h3>梅之花 元町店（Umenohana Kobe-motomachi）</h3><p>所有人晚上在神戶集合吃晚餐，之後看神戶港夜景。<br><a class="gmap" href="https://share.google/Unz9AHN4mW5YiBbh3">Google Map（餐廳）</a>　<a class="gmap" data-q="神戶港 Kobe Harborland">Google Map（神戶港夜景）</a></p></article>
             <article class="card cat-hotel all all-pink"><div class="card-top"><span class="time">晚上</span><span class="tag">全員住宿</span></div><h3>神戶三宮福朋喜來登 Flex 飯店<span class="jp">Four Points Flex by Sheraton Kobe Sannomiya<br>フォーポイント フレックス by シェラトン 神戸三宮</span> 住宿</h3><p>12/24 – 12/26(2 晚)｜15:00 起可入住，12/26 11:00 前退房。<br><a class="gmap" href="https://maps.app.goo.gl/199mgyox4VjGLRzR8">Google Map</a></p><div class="thumbs" data-g="hotel"></div></article>
           </div>
         </section>
@@ -341,8 +350,10 @@
               <summary>
                 <div class="details-top"><span class="time">09:30 – 12:15</span><span class="tag">景點巡禮</span></div>
                 <div class="details-title">北野異人館區</div>
+                <div class="details-more"><span class="details-more-icon" aria-hidden="true">▶</span><span class="details-more-text">看更多</span></div>
               </summary>
               <div class="details-body">
+                <img class="spot-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Weathercock_House_Kobe_Kitano_Ijinkan_%E9%A2%A8%E8%A6%8B%E9%B6%8F%E3%81%AE%E9%A4%A8%EF%BC%88%E6%97%A7%E3%83%88%E3%83%BC%E3%83%9E%E3%82%B9%E4%BD%8F%E5%AE%85%EF%BC%89.jpg?width=600" alt="北野異人館 風見雞之館" loading="lazy">
                 <p>09.30-10.00 萊茵之館（免費） <a class="gmap" data-q="萊茵之館 神戶">Google Map</a></p>
                 <p>10.00-11.00 鱗之家（1,100日元）——北野最具看點的收費場館，建議預留約1小時 <a class="gmap" data-q="鱗之家 神戶">Google Map</a></p>
                 <p>11.00-11.45 風見雞之館（500日元）——北野最具代表性的地標 <a class="gmap" data-q="風見雞之館">Google Map</a></p>
@@ -353,8 +364,10 @@
               <summary>
                 <div class="details-top"><span class="time">12:15 – 18:00</span><span class="tag">纜車＋午餐＋市集</span></div>
                 <div class="details-title">布引香草園纜車 Lunch@香草园　每年底都會舉辦「神戶聖誕市集」，打造夢幻的古堡聖誕燈飾</div>
+                <div class="details-more"><span class="details-more-icon" aria-hidden="true">▶</span><span class="details-more-text">看更多</span></div>
               </summary>
               <div class="details-body">
+                <img class="spot-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kobe_Nunobiki_Herb_Garden09bs3200.jpg?width=600" alt="神戶布引香草園" loading="lazy">
                 <p>12.15-13.00 前往香草园缆车 <a class="gmap" data-q="新神戶纜車站 神戶布引香草園">Google Map</a></p>
                 <p>13.00-14.30 Lunch@香草园 <a class="gmap" data-q="神戶布引香草園 午餐">Google Map</a></p>
                 <p>14.30-16.30 光之迴廊・紅葉點燈/香草博物館下方〜溫室前的步道等 <a class="gmap" data-q="神戶布引香草園 香草博物館">Google Map</a> <a href="https://kobebrighten.com/zh/events/kobe-christmas-market/" target="_blank" rel="noopener">聖誕市集活動資訊</a></p>
@@ -363,7 +376,7 @@
                 <p>德國普法爾茨地區酒莊的熱紅酒，每杯900日圓，於德國祭、後院的小木屋、溫室前的小木屋、花園露台、天空酒吧5處販售。2026年限定馬克杯1,100日圓；以馬克杯盛裝的熱紅酒1,900日圓，杯子可直接帶回。</p>
               </div>
             </details>
-            <article class="card all-pink cat-food all"><div class="card-top"><span class="time">19:00</span><span class="tag">晚餐＋夜景</span></div><h3>Kobesteak Propeller 二號店 晚餐＋Harborland 夜景</h3><p>19:00 用餐，之後回到港邊看夜景，適合拍全員合照。<br><a class="gmap" href="https://share.google/EJahNzeGNtDIsOoRw">Google Map（餐廳）</a>　<a class="gmap" data-q="神戶 Harborland">Google Map（夜景）</a></p></article>
+            <article class="card all-pink cat-food all"><div class="card-top"><span class="time">19:00</span><span class="tag">晚餐＋夜景</span></div><h3>Kobesteak Propeller 二號店 晚餐＋Harborland 夜景</h3><img class="spot-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Harborland2.jpg?width=600" alt="神戶 Harborland 夜景" loading="lazy"><p>19:00 用餐，之後回到港邊看夜景，適合拍全員合照。<br><a class="gmap" href="https://share.google/EJahNzeGNtDIsOoRw">Google Map（餐廳）</a>　<a class="gmap" data-q="神戶 Harborland">Google Map（夜景）</a></p></article>
             <article class="card all-pink cat-hotel all"><div class="card-top"><span class="time">晚上</span><span class="tag">住宿</span></div><h3>神戶三宮福朋喜來登 Flex 飯店<span class="jp">Four Points Flex by Sheraton Kobe Sannomiya<br>フォーポイント フレックス by シェラトン 神戸三宮</span>（連泊）</h3><p>12/24 – 12/26 同一間，無需換房。<br><a class="gmap" href="https://maps.app.goo.gl/199mgyox4VjGLRzR8">Google Map</a></p><div class="thumbs" data-g="hotel"></div></article>
           </div>
         </section>
@@ -373,19 +386,19 @@
           <div class="day-heading"><div><h2>12/26｜悠閒神戶、有馬溫泉</h2></div><span class="pill pill-red">全員行程</span></div>
           <div class="hero-card">
             <div class="hc-line"><span class="hc-chip place">行程</span><span>上午神戶 + 下午有馬溫泉 + 晚上泡湯</span></div>
-            <div class="hc-line"><span class="hc-chip">餐飲</span><span>午餐(待訂) + 晚餐(待訂)</span></div>
+            <div class="hc-line"><span class="hc-chip">餐飲</span><span>午餐(待訂) + 晚餐(民宿火鍋)</span></div>
           </div>
           <div class="cards">
-            <article class="card all-pink card-compact cat-hotel all"><div class="card-top"><span class="time">11:00 前</span><span class="tag">退房</span></div><h3>神戶三宮福朋喜來登 Flex 飯店<span class="jp">Four Points Flex by Sheraton Kobe Sannomiya<br>フォーポイント フレックス by シェラトン 神戸三宮</span> 退房</h3><p>12/26 11:00 前退房。<br><a class="gmap" href="https://maps.app.goo.gl/199mgyox4VjGLRzR8">Google Map</a></p><div class="thumbs" data-g="hotel"></div></article>
-            <article class="card all-pink cat-tour all"><div class="card-top"><span class="time">上午</span><span class="tag">神戶</span></div><h3>悠閒神戶</h3><p>可以補南京町、舊居留地、三宮、咖啡或伴手禮。只選一條輕鬆路線。<br><a class="gmap" data-q="神戶 南京町">Google Map</a></p></article>
+            <article class="card all-pink  cat-hotel all"><div class="card-top"><span class="time">11:00 前</span><span class="tag">退房</span></div><h3>神戶三宮福朋喜來登 Flex 飯店<span class="jp">Four Points Flex by Sheraton Kobe Sannomiya<br>フォーポイント フレックス by シェラトン 神戸三宮</span> 退房</h3><p>12/26 11:00 前退房。<br><a class="gmap" href="https://maps.app.goo.gl/199mgyox4VjGLRzR8">Google Map</a></p><div class="thumbs" data-g="hotel"></div></article>
+            <article class="card all-pink cat-tour all"><div class="card-top"><span class="time">上午</span><span class="tag">神戶</span></div><h3>悠閒神戶</h3><img class="spot-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kobe_Nankinmachi_(chinatown)_entrance.jpg?width=600" alt="神戶南京町" loading="lazy"><p>可以補南京町、舊居留地、三宮、咖啡或伴手禮。只選一條輕鬆路線。<br><a class="gmap" data-q="神戶 南京町">Google Map</a></p></article>
             <article class="card all-pink cat-food all"><div class="card-top"><span class="time">中午</span><span class="tag">午餐</span></div><h3>午餐(待訂)</h3><p>建議找神戶市區或前往有馬前方便銜接的餐廳。餐廳、預約時間待補。<br><a class="gmap" data-q="神戶三宮 午餐 餐廳">Google Map（三宮周邊餐廳）</a></p></article>
-            <article class="card card-ref-pink card-compact cat-trans all"><div class="card-top"><span class="time">13:30</span><span class="tag">包車前往有馬</span></div><h3>神戶三宮 → 有馬溫泉（KKday包車接送）</h3><p>集合時間：13:30（GMT+09:00）<br>上車地點：<a class="gmap" data-q="Four Points Flex by Sheraton Kobe Sannomiya">フォーポイントフレックスｂｙシェラトン神戸三宮</a><br>下車地點：<a class="gmap" data-q="陶泉 御所坊 有馬溫泉">陶泉 御所坊</a><br>地址：兵庫県神戶市中央區布引町2丁目1-9｜車型：舒適10座｜訂單編號：26KK201424933<br><a class="pdf-voucher-link" href="../kobe_data/1226_KKDAY_rent_car.pdf" target="_blank" rel="noopener"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="4" width="34" height="42" rx="5" fill="#F8FAFC" stroke="#4B5563" stroke-width="2.2"/><path d="M31 4V14C31 15.1 31.9 16 33 16H42" stroke="#4B5563" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="23" width="24" height="12" rx="3" fill="#374151"/><text x="25" y="32" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="900" font-family="sans-serif">PDF</text><line x1="14" y1="13" x2="25" y2="13" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="18" x2="27" y2="18" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/></svg><span>查看1226包車憑證 PDF</span></a></p></article>
-            <article class="card all-pink card-compact cat-hotel all"><div class="card-top"><span class="time">中午後</span><span class="tag">飯店</span></div><h3>旅湯Abrigo公寓アブリーゴ<span class="jp">Tabiyu Abrigo - Three-Bedroom Apartment</span> Check-in</h3><ul class="names"><li>公寓 100㎡｜市景｜禁菸</li><li>床型：2 張單人床 + 2 張單人床 + 1 張雙人床 + 4 張日式床墊</li><li>8 位大人</li><li>主要住客：<b class="nm">LOWei Hsuan</b></li><li>1 晚 JPY 109,402（含稅費），12/17 扣款</li><li>取消：神戶時間 12/18 23:59 前可免費取消，12/19 起不可退款</li></ul><p><a class="gmap" href="https://maps.app.goo.gl/aEaYujtFBsW5mHsAA">Google Map</a></p><div class="thumbs" data-g="arima"></div></article>
-            <article class="card all-pink cat-tour all"><div class="card-top"><span class="time">下午</span><span class="tag">有馬</span></div><h3>有馬溫泉老街</h3><p>有馬溫泉列為「日本三名泉」。它擁有超過1400年的歷史，是日本最古老溫泉鄉之一。此處以紅褐色的「金泉」與無色透明的「銀泉」聞名。🍡 必吃與必買美食炭酸煎餅：加入碳酸銀泉水烤製的傳統薄餅，口感輕脆。老店「三津森本店」十分受歡迎。若遇到老舖的「5秒生煎餅」，剛出爐時口感柔軟具有彈性，非常特別。有馬汽水 (Arima Cider)：復古瓶裝的強氣泡碳酸飲料，消暑又解渴。明石燒：口感似「小籠湯包」的當地美食，沾高湯吃風味清甜。竹中肉店：販售神戶牛可樂餅，是熱門的邊走邊吃小點心。<br><a class="gmap" data-q="有馬溫泉 老街">Google Map</a></p></article>
+            <article class="card all-pink  cat-trans all"><div class="card-top"><span class="time">13:30</span><span class="tag">包車前往有馬</span></div><h3>神戶三宮 → 有馬溫泉（KKday包車接送）</h3><p>集合時間：13:30（GMT+09:00）<br>上車地點：<a class="gmap" data-q="Four Points Flex by Sheraton Kobe Sannomiya">フォーポイントフレックスｂｙシェラトン神戸三宮</a><br>下車地點：<a class="gmap" data-q="陶泉 御所坊 有馬溫泉">陶泉 御所坊</a><br>地址：兵庫県神戶市中央區布引町2丁目1-9｜車型：舒適10座｜訂單編號：26KK201424933<br><a class="pdf-voucher-link" href="./assets/booking/1227_KKDAY_rent_car.pdf" target="_blank" rel="noopener"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="4" width="34" height="42" rx="5" fill="#F8FAFC" stroke="#4B5563" stroke-width="2.2"/><path d="M31 4V14C31 15.1 31.9 16 33 16H42" stroke="#4B5563" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="23" width="24" height="12" rx="3" fill="#374151"/><text x="25" y="32" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="900" font-family="sans-serif">PDF</text><line x1="14" y1="13" x2="25" y2="13" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="18" x2="27" y2="18" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/></svg><span>查看1226包車憑證 PDF</span></a></p></article>
+            <article class="card all-pink  cat-hotel all"><div class="card-top"><span class="time">中午後</span><span class="tag">飯店</span></div><h3>旅湯Abrigo公寓アブリーゴ<span class="jp">Tabiyu Abrigo - Three-Bedroom Apartment</span> Check-in</h3><ul class="names"><li>公寓 100㎡｜市景｜禁菸</li><li>床型：2 張單人床 + 2 張單人床 + 1 張雙人床 + 4 張日式床墊</li><li>8 位大人</li><li>主要住客：<b class="nm">LOWei Hsuan</b></li><li>1 晚 JPY 109,402（含稅費），12/17 扣款</li></ul><p><a class="gmap" href="https://maps.app.goo.gl/aEaYujtFBsW5mHsAA">Google Map</a></p><div class="thumbs" data-g="arima"></div></article>
+            <article class="card all-pink cat-tour all"><div class="card-top"><span class="time">下午</span><span class="tag">有馬</span></div><h3>有馬溫泉老街</h3><img class="spot-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Arima_Onsen_Yumotozaka01s3200.jpg?width=600" alt="有馬溫泉老街 湯本坂" loading="lazy"><p>有馬溫泉列為「日本三名泉」。它擁有超過1400年的歷史，是日本最古老溫泉鄉之一。此處以紅褐色的「金泉」與無色透明的「銀泉」聞名。🍡 必吃與必買美食炭酸煎餅：加入碳酸銀泉水烤製的傳統薄餅，口感輕脆。老店「三津森本店」十分受歡迎。若遇到老舖的「5秒生煎餅」，剛出爐時口感柔軟具有彈性，非常特別。有馬汽水 (Arima Cider)：復古瓶裝的強氣泡碳酸飲料，消暑又解渴。明石燒：口感似「小籠湯包」的當地美食，沾高湯吃風味清甜。竹中肉店：販售神戶牛可樂餅，是熱門的邊走邊吃小點心。<br><a class="gmap" data-q="有馬溫泉 老街">Google Map</a></p></article>
             <article class="card all-pink cat-food all"><div class="card-top"><span class="time">晚上</span><span class="tag">晚餐</span></div><h3>晚餐(民宿幫訂)</h3><p>外送名店火鍋，一人份日幣4400<br>
               <!-- <a class="gmap" data-q="大衆酒場スタンドブリタロー 有馬">Google Map</a> -->
             </p></article>
-            <article class="card all-pink cat-tour all"><div class="card-top"><span class="time">晚上</span><span class="tag">溫泉</span></div><h3>有馬溫泉泡湯</h3><p>飯店對面是金泉營業至10點。<br>
+            <article class="card all-pink cat-tour all"><div class="card-top"><span class="time">晚上</span><span class="tag">溫泉</span></div><h3>有馬溫泉泡湯</h3><img class="spot-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kin-no-yu_Arima_Onsen03s3s.jpg?width=600" alt="有馬溫泉 金之湯" loading="lazy"><p>飯店對面是金泉營業至10點。<br>
               <a class="gmap" data-q="有馬溫泉 金の湯">Google Map</a>
             </p></article>
             <article class="card all-pink cat-hotel all"><div class="card-top"><span class="time">晚上</span><span class="tag">旅館</span></div><h3>旅湯Abrigo公寓アブリーゴ<span class="jp">Tabiyu Abrigo - Three-Bedroom Apartment</span></h3><p>回旅館休息、聊天。<br><a class="gmap" href="https://maps.app.goo.gl/aEaYujtFBsW5mHsAA">Google Map</a></p><div class="thumbs" data-g="arima"></div></article>
@@ -397,7 +410,7 @@
           <div class="day-heading"><div><h2>12/27｜有馬 → 分組行動 → 返台</h2></div><span class="pill">分組回程</span></div>
           <div class="hero-card">
             <div class="hc-line"><span class="hc-chip place">行程</span><span>有馬早餐退房 + 分組：晚上組 巴士到梅田 / 下午組 提早返台</span></div>
-            <div class="hc-line"><span class="hc-chip">餐飲</span><span>飯店早餐 + 梅田午餐(待訂)</span></div>
+            <div class="hc-line"><span class="hc-chip">餐飲</span><span>飯店早餐</span></div>
           </div>
           <div class="cards">
             <article class="card cat-hotel all all-pink"><div class="card-top"><span class="time">早上</span><span class="tag">全員</span></div><h3>旅湯Abrigo公寓アブリーゴ 早餐 / 退房<span class="jp">Tabiyu Abrigo - Three-Bedroom Apartment</span></h3><p>早上先一起吃飯店早餐、整理行李、退房。退房後依組別分開行動。<br><a class="gmap" href="https://maps.app.goo.gl/aEaYujtFBsW5mHsAA">Google Map</a></p></article>
@@ -435,16 +448,16 @@
             <div class="subpanel grp-green" id="p-eve-go" data-group="g2">
               <div class="cards">
                 <article class="card cat-tour return"><div class="card-top"><span class="time">下午</span><span class="tag">晚上返台</span></div><h3>梅田採買</h3><p>在梅田逛街、買伴手禮，再回阪急旅遊中心取行李。<br><a class="gmap" data-q="大阪梅田 購物">Google Map</a></p></article>
-                <article class="card card-compact cat-trans return"><div class="card-top"><span class="time">16:30 前</span><span class="tag">取行李</span></div><h3>回阪急旅遊中心取回行李</h3><p>16:30 店家關門，務必提前取回。<br><a class="gmap" data-q="阪急旅遊中心 大阪梅田 Hankyu Tourist Center Osaka-umeda">Google Map</a></p><div class="thumbs" data-g="luggage"></div></article>
-                <article class="card card-compact cat-trans return"><div class="card-top"><span class="time">下午</span><span class="tag">移動</span></div><h3>大阪梅田 → 關西機場</h3><p>交通方式與出發時間待查，預留報到與免稅採買時間。<br><a class="gmap-dir" data-o="大阪梅田站" data-d="關西國際機場" data-mode="transit">Google Map 路線</a></p></article>
-                <article class="card card-compact cat-trans return"><div class="card-top"><span class="time">19:00</span><span class="tag">晚上返台</span></div><h3>CI 173 返台</h3><p>關西 KIX 19:00（第 1 航廈）→ 桃園 TPE 21:15（第 2 航廈）。<br><a class="gmap" data-q="關西國際機場 第1航廈">Google Map</a></p><div class="thumbs" data-g="retYang"></div></article>
+                <article class="card  cat-trans return"><div class="card-top"><span class="time">16:00 前</span><span class="tag">取行李</span></div><h3>回阪急旅遊中心取回行李</h3><p>16:30 店家關門，務必提前取回。<br><a class="gmap" data-q="阪急旅遊中心 大阪梅田 Hankyu Tourist Center Osaka-umeda">Google Map</a></p><div class="thumbs" data-g="luggage"></div></article>
+                <article class="card  cat-trans return"><div class="card-top"><span class="time">16:03</span><span class="tag">移動</span></div><h3>HARUKA 大阪梅田16:03 → 關西機場16:50</h3><p><br><a class="gmap-dir" data-o="大阪梅田站" data-d="關西國際機場" data-mode="transit">Google Map 路線</a></p></article>
+                <article class="card  cat-trans return"><div class="card-top"><span class="time">19:00</span><span class="tag">晚上返台</span></div><h3>CI 173 返台</h3><p>關西 KIX 19:00（第 1 航廈）→ 桃園 TPE 21:15（第 2 航廈）。<br><a class="gmap" data-q="關西國際機場 第1航廈">Google Map</a></p><div class="thumbs" data-g="retYang"></div></article>
               </div>
             </div>
 
             <div class="subpanel grp-blue" id="p-eve-stay" data-group="g2">
               <div class="cards">
                 <article class="card cat-tour return"><div class="card-top"><span class="time">下午</span><span class="tag">留下組</span></div><h3>繼續遊玩（待補）</h3><p>午餐後繼續在大阪遊玩。景點、集合時間與返台班機待補。<br><a class="gmap" data-q="大阪梅田">Google Map</a></p></article>
-                <article class="card card-compact cat-trans return"><div class="card-top"><span class="time">12/29</span><span class="tag">返台</span></div><h3>CI 173 返台（12/29）</h3><ul class="names"><li><b class="nm">Lo</b>：12/29（二）關西 KIX 19:00（第 1 航廈）→ 桃園 TPE 21:15（第 2 航廈）</li><li><b class="nm">200</b>：航班資訊待補</li></ul><p><a class="gmap" data-q="關西國際機場 第1航廈">Google Map</a></p><div class="thumbs" data-g="retLo"></div></article>
+                <article class="card  cat-trans return"><div class="card-top"><span class="time">12/29</span><span class="tag">返台</span></div><h3>CI 173 返台（12/29）</h3><ul class="names"><li><b class="nm">Lo</b>：12/29（二）關西 KIX 19:00（第 1 航廈）→ 桃園 TPE 21:15（第 2 航廈）</li><li><b class="nm">200</b>：航班資訊待補</li></ul><p><a class="gmap" data-q="關西國際機場 第1航廈">Google Map</a></p><div class="thumbs" data-g="retLo"></div></article>
               </div>
             </div>
           </div>
@@ -452,7 +465,7 @@
           <!-- 下午返台組 -->
           <div class="subpanel grp-orange" id="p-aft" data-group="g1">
             <div class="cards">
-              <article class="card card-ref-pink cat-trans return"><div class="card-top"><span class="time">09:30</span><span class="tag">包車前往機場</span></div><h3>有馬溫泉 → 關西國際機場（KKday包車接送）</h3><p>集合時間：09:30（GMT+09:00）<br>上車地點：<a class="gmap" data-q="陶泉御所坊 有馬溫泉">有馬溫泉 陶泉御所坊</a><br>下車地點：<a class="gmap" data-q="關西國際機場 第1航廈 出發">關西國際空港第1航廈出發</a><br>車型：豪華7座｜訂單編號：26KK205924883｜旅客代表人：YICHUN, LU<br><a class="pdf-voucher-link" href="../kobe_data/1227_KKDAY_rent_car.pdf" target="_blank" rel="noopener"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="4" width="34" height="42" rx="5" fill="#F8FAFC" stroke="#4B5563" stroke-width="2.2"/><path d="M31 4V14C31 15.1 31.9 16 33 16H42" stroke="#4B5563" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="23" width="24" height="12" rx="3" fill="#374151"/><text x="25" y="32" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="900" font-family="sans-serif">PDF</text><line x1="14" y1="13" x2="25" y2="13" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="18" x2="27" y2="18" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/></svg><span>查看1227包車憑證 PDF</span></a></p></article>
+              <article class="card cat-trans return"><div class="card-top"><span class="time">09:30</span><span class="tag">包車前往機場</span></div><h3>有馬溫泉 → 關西國際機場（KKday包車接送）</h3><p>集合時間：09:30（GMT+09:00）<br>上車地點：<a class="gmap" data-q="陶泉御所坊 有馬溫泉">有馬溫泉 陶泉御所坊</a><br>下車地點：<a class="gmap" data-q="關西國際機場 第1航廈 出發">關西國際空港第1航廈出發</a><br>車型：豪華7座｜訂單編號：26KK205924883｜旅客代表人：YICHUN, LU<br><a class="pdf-voucher-link" href="./assets/booking/1226_KKDAY_rent_car.pdf" target="_blank" rel="noopener"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="4" width="34" height="42" rx="5" fill="#F8FAFC" stroke="#4B5563" stroke-width="2.2"/><path d="M31 4V14C31 15.1 31.9 16 33 16H42" stroke="#4B5563" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="23" width="24" height="12" rx="3" fill="#374151"/><text x="25" y="32" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="900" font-family="sans-serif">PDF</text><line x1="14" y1="13" x2="25" y2="13" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="18" x2="27" y2="18" stroke="#4B5563" stroke-width="2" stroke-linecap="round"/></svg><span>查看1227包車憑證 PDF</span></a></p></article>
               <article class="card cat-trans return"><div class="card-top"><span class="time">14:00 / 14:50</span><span class="tag">下午班機</span></div><h3>下午班機返台</h3><ul class="names"><li><b class="nm">Pan、Cheng</b>：星宇 JX823 關西 KIX 14:00 → 桃園 TPE 16:15（皆第 1 航廈）</li><li><b class="nm">Ho・Lin</b>：捷星 關西 KIX 14:50 → 桃園 TPE 17:10（皆第 1 航廈）</li><li><b class="nm">Lu</b>：航班資訊待補</li></ul><p><a class="gmap" data-q="關西國際機場 第1航廈">Google Map</a></p><div class="thumbs" data-g="retAft"></div></article>
             </div>
           </div>
@@ -558,6 +571,12 @@
       $b.addClass('active');
       $('#' + $b.attr('data-target')).addClass('active');
       $('.branch-empty[data-group="' + g + '"]').hide();
+    });
+
+    // ===== 展開收合文字切換 =====
+    $('.itinerary-details').on('toggle', function () {
+      var $text = $(this).find('.details-more-text');
+      $text.text(this.open ? '收合' : '看更多');
     });
 
     // ===== 縮圖 =====
