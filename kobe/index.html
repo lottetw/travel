@@ -64,47 +64,57 @@
     .hc-chip { flex-shrink: 0; padding: 2px 8px; border-radius: 7px; background: #eef1f4; color: #374151; font-size: .78rem; font-weight: 900; }
     .hc-chip.place { background: #e8edf2; color: #1f2937; }
 
-    /* ---- 固定置底透明 Footer 與大圓角白色按鈕 ---- */
+    /* ---- 固定置右下 40x40 圓形按鈕 ---- */
     .floating-footer {
       position: fixed;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 0;
-      width: 100%;
-      max-width: 470px;
-      padding: 10px 16px calc(env(safe-area-inset-bottom, 0px) + 14px);
+      right: max(16px, calc(50% - 235px + 16px));
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
       background: transparent;
       pointer-events: none;
       z-index: 20;
       display: flex;
+      align-items: center;
       justify-content: center;
     }
     a.gmap-footer-btn {
       pointer-events: auto;
-      width: 100%;
+      width: 40px;
+      height: 40px;
+      padding: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 13px 20px;
-      border-radius: 999px;
-      border: 1px solid rgba(24, 35, 43, .12);
+      gap: 1px;
+      border-radius: 50%;
+      border: 1px solid rgba(24, 35, 43, .14);
       background: #ffffff;
       color: var(--ink);
       text-decoration: none;
-      font-size: 1rem;
-      font-weight: 900;
-      letter-spacing: .02em;
-      box-shadow: 0 8px 22px rgba(24, 35, 43, .18), 0 2px 6px rgba(24, 35, 43, .08);
+      line-height: 1;
+      box-shadow: 0 4px 14px rgba(24, 35, 43, .18), 0 1px 4px rgba(24, 35, 43, .08);
       cursor: pointer;
       transition: transform .15s ease, box-shadow .15s ease;
+    }
+    a.gmap-footer-btn .map-ic {
+      width: 15px;
+      height: 15px;
+      display: block;
+      flex-shrink: 0;
+    }
+    a.gmap-footer-btn .map-txt {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .02em;
+      line-height: 1;
+      text-align: center;
     }
     a.gmap-footer-btn:hover {
       text-decoration: none;
     }
     a.gmap-footer-btn:active {
-      transform: scale(.98);
-      box-shadow: 0 4px 12px rgba(24, 35, 43, .15);
+      transform: scale(.94);
+      box-shadow: 0 2px 8px rgba(24, 35, 43, .15);
     }
     .gmap-footer-sub {
       font-size: .78rem;
@@ -472,10 +482,13 @@
         </section>
       </div>
 
-      <!-- 固定置底透明 Footer + 白底大圓角矩形按鈕 -->
+      <!-- 固定置右下 40x40 圓形按鈕 -->
       <footer class="floating-footer">
-        <a class="gmap-footer-btn" id="openMapBtn" href="https://maps.app.goo.gl/3n6i22rRpcajdQNL8?g_st=il" target="_blank" rel="noopener">
-          <span>📍googlemap大集合📍</span>
+        <a class="gmap-footer-btn" id="openMapBtn" href="https://maps.app.goo.gl/3n6i22rRpcajdQNL8?g_st=il" target="_blank" rel="noopener" aria-label="googlemap大集合" title="googlemap大集合">
+          <svg class="map-ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+          <span class="map-txt">MAP</span>
         </a>
       </footer>
     </section>
